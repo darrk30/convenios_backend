@@ -1,0 +1,13 @@
+acuerdos-api/bin/*
+acuerdos-api/obj/*
+BL/bin/*
+BL/obj/*
+DAL/bin/*
+DAL/obj/*
+DTO/bin/*
+DTO/obj/*
+Entities/bin/*
+Entities/obj/*
+Util/bin/*
+Util/obj/*
+.vs/*

@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DTO.Request
+{
+    public class ContrapartesRequest
+    {
+        public List<ContraparteRequest> contrapartes;
+        public List<CoordinadorExternoRequest> coordinadores;
+    }
+}
