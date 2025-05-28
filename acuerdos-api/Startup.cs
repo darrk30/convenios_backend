@@ -15,7 +15,8 @@ namespace acuerdos_api
 {
     public class Startup
     {
-        public const string FRONTEND_CORS = "Intranet_cors";
+        //public const string FRONTEND_CORS = Configuration["Intranet_cors"].ToString().Split(","); //"Intranet_cors";
+        public const string myAngularPolicy = "AllowAllOrigins";
         public Startup(IConfiguration configuration)
         {
             Configuration = configuration;
@@ -102,16 +103,27 @@ namespace acuerdos_api
             //        .AllowAnyMethod();
             //    });
             //});
+            //services.AddCors(options =>
+            //{
+            //    options.AddPolicy(name: "AllowAllOrigins",
+            //        configurePolicy: policy =>
+            //        {
+            //            policy.AllowAnyOrigin()
+            //                .AllowAnyHeader()
+            //                .AllowAnyMethod();
+            //        });
+            //});
+
+            var urlsIntranet = Configuration["AppSettings:url_intranet"]?.Split(",", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
             services.AddCors(options =>
             {
-                options.AddPolicy(name: "AllowAllOrigins",
-                    configurePolicy: policy =>
-                    {
-                        policy.AllowAnyOrigin()
-                            .AllowAnyHeader()
-                            .AllowAnyMethod();
-                    });
+                options.AddPolicy(name: "AllowAllOrigins", builder => {
+                    builder.WithOrigins(urlsIntranet).AllowAnyMethod().AllowAnyHeader();
+                });
             });
+
+
+
             services.AddControllers();
             
             AddSwagger(services);
@@ -187,17 +199,17 @@ namespace acuerdos_api
                 c.SwaggerEndpoint($"{swaggerJsonBasePath}/swagger/v1/swagger.json", "Acuerdos API V1");
             });
 
+
             app.UseRouting();
-
-            app.UseCors(FRONTEND_CORS);
-
+            app.UseCors("AllowAllOrigins");
+            
             app.UseAuthentication();
             app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllers()
-                .RequireCors(FRONTEND_CORS);
+                .RequireCors("AllowAllOrigins");
             });
         }
     }
