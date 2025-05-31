@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Entities
 {
+    [Table("coordinador_proponente", Schema = "dbo")]
     public class CoordinadorProponenteBE: BaseEntity
     {
         [Key]

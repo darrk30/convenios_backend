@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Entities
 {
-    [Table("actividad", Schema = "dbo")]
+    [Table("aporte", Schema = "dbo")]
     public class AporteBE: BaseEntity
     {
         [Key]
