@@ -20,5 +20,11 @@ namespace Entities
         public int sectorPublicPrivadoId { get; set; }
         [Column("integrante_id")]
         public int integranteId { get; set; }
+        [Column("telefono")]
+        public string? telefono { get; set; }
+        [Column("correo")]
+        public string? correo { get; set; }
+        [Column("domicilio_fiscal")]
+        public string? domicioFiscal { get; set; }
     }
 }
