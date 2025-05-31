@@ -1,5 +1,6 @@
 ﻿
 using DTO.Request;
+using Util;
 
 namespace DTO
 {
@@ -18,10 +19,10 @@ namespace DTO
 
             if (queryParams.limit is null)
             {
-                sizeToTake = numberOfTotalRecords;
+                sizeToTake = DefaultPagination.limit;
                 numberRecordsToSkip = 0;
                 currentPage = 1;
-                totalPages = 1;
+                totalPages = (int)Math.Ceiling((double)this.numberOfTotalRecords / sizeToTake);
             }
             else if ((queryParams.limit <= 0) || (queryParams.page <= 0))
             {
@@ -34,7 +35,7 @@ namespace DTO
                 sizeToTake = (int) queryParams.limit;
                 numberRecordsToSkip = ((queryParams.page ?? 1) - 1) * sizeToTake;
                 currentPage = queryParams.page ?? 1;
-                totalPages = (int)Math.Ceiling((double)this.numberOfTotalRecords / (int)queryParams.limit);
+                totalPages = (int)Math.Ceiling((double)this.numberOfTotalRecords / sizeToTake);
             }
         }
     }
