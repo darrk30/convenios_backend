@@ -65,16 +65,10 @@ namespace acuerdos_api
 
             services.AddTransient<IIntegrante_X_AcuerdoDA, Integrante_X_AcuerdoDA>();
             services.AddTransient<IAporteDA, AporteDA>();
+            services.AddTransient<ICoordinadorExternoDA, CoordinadorExternoDA>();
 
- 
 
-        //            public DbSet<TipoIntegranteBE> tipoIntegrante { get; set; }
-        //public DbSet<IntegranteBE> integrante { get; set; }
-        //public DbSet<ResultadoBE> resultado { get; set; }
-        //public DbSet<ActividadBE> actividad { get; set; }
-        //public DbSet<Actividad_X_MesBE> actividad_X_Mes { get; set; }
-
-        services.AddDbContext<AcuerdosContext>(options =>
+            services.AddDbContext<AcuerdosContext>(options =>
             {
                 options.UseSqlServer(Configuration.GetConnectionString("db_acuerdos"), sqlServerOptions => sqlServerOptions.CommandTimeout(120));
             });

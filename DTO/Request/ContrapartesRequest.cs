@@ -8,7 +8,7 @@ namespace DTO.Request
 {
     public class ContrapartesRequest
     {
-        public List<ContraparteRequest> contrapartes;
-        public List<CoordinadorExternoRequest> coordinadores;
+        public List<ContraparteRequest> contrapartes { get; set; }
+        public List<CoordinadorExternoRequest> coordinadores { get; set; }
     }
 }

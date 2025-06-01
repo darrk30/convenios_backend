@@ -114,7 +114,27 @@ namespace acuerdos_api.Controllers
         }
 
         /// <summary>
-        /// Permite guardar información de datos de itp de un convenio
+        /// Devuelve la información de datos de itp de un convenio
+        /// </summary>
+        /// <param name="convenioId"> Id del convenio </param>
+        /// <response code="200"> 
+        /// Devuelve un objeto con la información necesaria para cargarse en la sección datos-itp de la modificación de un convenio
+        /// </response>
+        /// <response code="500"> Error interno del servidor </response>
+        [HttpGet("{convenioId}/datos-itp")]
+        public async Task<DatosITPResponse> getDatosItp(int convenioId)
+        {
+            var res = await _convenioService.getDatosConveniosById(convenioId);
+            if (res is null)
+            {
+                throw new KeyNotFoundException("No se encontró el convenio.");
+            }
+
+            return res;
+        }
+
+        /// <summary>
+        /// Permite actualizar la información de datos de itp de un convenio
         /// </summary>
         /// <param name="convenioId"> Id del convenio </param>
         /// <param name="convenioRequest"> Informacion de la pantalla de registro de convenios, sección datos del itp </param>
@@ -122,17 +142,36 @@ namespace acuerdos_api.Controllers
         /// Devuelve una clase Response Dto con success = true si todo salió bien, caso contrario devuelve el código de error respectivo
         /// </response>
         /// <response code="500"> Error interno del servidor </response>
-        [HttpPost("{id}/datos-itp")]
-        public async Task<ResponseDto<int>> guardarDatosItp(int convenioId, [FromBody] DatosITPRequest convenioRequest)
+        [HttpPut("{convenioId}/datos-itp")]
+        public async Task<ResponseDto<int>> actualizarDatosItp(int convenioId, [FromBody] DatosITPRequest convenioRequest)
         {
-            await _convenioService.guardarDatosConvenios(convenioId, convenioRequest);
-            await _convenioService.guardarProponentes(convenioId, convenioRequest.proponentes);
-
+            await _convenioService.actualizarDatosConvenios(convenioId, convenioRequest);
+            await _convenioService.actualizarProponentes(convenioId, convenioRequest.proponentes);
             return new ResponseDto<int> { success = true };
         }
 
         /// <summary>
-        /// Permite guardar información de contrapartes un convenio
+        /// Devuelve la información de datos de contrapartes de un convenio
+        /// </summary>
+        /// <param name="convenioId"> Id del convenio </param>
+        /// <response code="200"> 
+        /// Devuelve un objeto con la información necesaria para cargarse en la sección datos-contrapartes de la modificación de un convenio
+        /// </response>
+        /// <response code="500"> Error interno del servidor </response>
+        [HttpGet("{convenioId}/datos-contrapartes")]
+        public async Task<ContrapartesResponse> getDatosContrapartes(int convenioId)
+        {
+            var res = await _convenioService.getDatosContrapartesById(convenioId);
+            if (res is null)
+            {
+                throw new KeyNotFoundException("No se encontró el convenio.");
+            }
+
+            return res;
+        }
+
+        /// <summary>
+        /// Permite actualizar información de contrapartes un convenio
         /// </summary>
         /// <param name="convenioId"> Id del convenio </param>
         /// <param name="convenioRequest"> Informacion de la pantalla de registro de convenios, sección contrapartes </param>
@@ -140,13 +179,13 @@ namespace acuerdos_api.Controllers
         /// Devuelve una clase Response Dto con success = true si todo salió bien, caso contrario devuelve el código de error respectivo
         /// </response>
         /// <response code="500"> Error interno del servidor </response>
-        [HttpPost("{id}/datos-contrapartes")]
-        public async Task<ResponseDto<int>> guardarDatosContrapartes(int convenioId, [FromBody] ContrapartesRequest convenioRequest)
+        [HttpPut("{convenioId}/datos-contrapartes")]
+        public async Task<ResponseDto<int>> actualizarDatosContrapartes(int convenioId, [FromBody] ContrapartesRequest convenioRequest)
         {
             //await _convenioService.guardarDatosConvenios(convenioId, convenioRequest);
             //await _convenioService.guardarProponentes(convenioId, convenioRequest.proponentes);
 
-            await _convenioService.guardarContrapartes(convenioId, convenioRequest);
+            await _convenioService.actualizarContrapartes(convenioId, convenioRequest);
             return new ResponseDto<int> { success = true };
         }
     }

@@ -14,5 +14,19 @@ namespace DAL.Repositories
                         select sector;
             return await query.ToListAsync();
         }
+
+        public async Task<SectorPublicoPrivadoBE?> getSectorPublicoPrivadoById(AcuerdosContext acuerdosContext, int sectorId)
+        {
+            var query = (from sector in acuerdosContext.sector
+                         where sector.valido && sector.id == sectorId
+                         select sector
+                         ).FirstOrDefaultAsync();
+            return await query;
+        }
+        public async Task<string?> getSectorPublicoPrivadoNombreById(AcuerdosContext acuerdosContext, int sectorId)
+        {
+            var sector = await getSectorPublicoPrivadoById(acuerdosContext, sectorId);
+            return sector?.nombre;
+        }
     }
 }

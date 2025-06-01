@@ -9,8 +9,8 @@ namespace BL.Services
 {
     public class ConvenioService: AcuerdoService, IConvenioService
     {
-        public ConvenioService(AcuerdosContext acuerdosContext, IAcuerdoDA acuerdoDA, IModalidadConvenioDA modalidadConvenioDA, IProponenteDA proponenteDA, ICoordinadorProponenteDA coordinadorProponenteDA, IIntegrante_X_AcuerdoDA integrante_X_AcuerdoDA, IAporteDA aporteDA) :
-            base(acuerdosContext, acuerdoDA, modalidadConvenioDA, proponenteDA, coordinadorProponenteDA, integrante_X_AcuerdoDA, aporteDA)
+        public ConvenioService(AcuerdosContext acuerdosContext, IAcuerdoDA acuerdoDA, IModalidadConvenioDA modalidadConvenioDA, IProponenteDA proponenteDA, ICoordinadorProponenteDA coordinadorProponenteDA, IIntegrante_X_AcuerdoDA integrante_X_AcuerdoDA, IAporteDA aporteDA, ICoordinadorExternoDA coordinadorExternoDA, IPaisDA paisDA) :
+            base(acuerdosContext, acuerdoDA, modalidadConvenioDA, proponenteDA, coordinadorProponenteDA, integrante_X_AcuerdoDA, aporteDA, coordinadorExternoDA, paisDA)
         {
         }
 
@@ -43,18 +43,29 @@ namespace BL.Services
         {
             await base.eliminarAcuerdo(acuerdoId,  "convenio");
         }
-        public async Task guardarDatosConvenios(int acuerdoId, DatosITPRequest convenioRequest)
+        public async Task actualizarDatosConvenios(int acuerdoId, DatosITPRequest convenioRequest)
         {
-            await base.guardarDatosAcuerdos(acuerdoId, convenioRequest);
+            await base.actualizarDatosAcuerdos(acuerdoId, convenioRequest);
         }
-        public async Task guardarProponentes(int acuerdoId, List<ProponenteRequest> proponentesRequest)
+        
+        public async Task<DatosITPResponse?> getDatosConveniosById(int acuerdoId)
         {
-            await base.guardarProponentesAcuerdo(acuerdoId, proponentesRequest);
+           return await base.getDatosAcuerdosById(acuerdoId);
+        }
+        
+        public async Task actualizarProponentes(int acuerdoId, List<ProponenteRequest> proponentesRequest)
+        {
+            await base.actualizarProponentesAcuerdo(acuerdoId, proponentesRequest);
         }
 
-        public async Task guardarContrapartes(int acuerdoId, ContrapartesRequest contrapartesRequest)
+        public async Task<ContrapartesResponse?> getDatosContrapartesById(int acuerdoId)
         {
-            await base.guardarContrapartesAcuerdo(acuerdoId, contrapartesRequest);
+            return await base.getDatosContrapartesAcuerdosById(acuerdoId);
+        }
+
+        public async Task actualizarContrapartes(int acuerdoId, ContrapartesRequest contrapartesRequest)
+        {
+            await base.actualizarContrapartesAcuerdo(acuerdoId, contrapartesRequest);
         }
     }
 }

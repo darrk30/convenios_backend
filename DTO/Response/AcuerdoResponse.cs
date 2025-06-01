@@ -17,5 +17,7 @@
         public DateTime? fechaFinRenovacion { get; set; }
         public string? observacion { get; set; }
         public string? objetivos { get; set; }
+
+        public required List<ContraparteComboResponse> contrapartes { get; set; }
     }
 }

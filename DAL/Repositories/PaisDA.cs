@@ -17,5 +17,19 @@ namespace DAL.Repositories
                          .ToListAsync();
             return await query;
         }
+        public async Task<PaisBE?> getPaisById(AcuerdosContext acuerdosContext, int paisId)
+        {
+            var query = (from pais in acuerdosContext.pais
+                         where pais.valido && pais.id == paisId
+                         select pais
+                         ).FirstOrDefaultAsync();
+            return await query;
+        }
+
+        public async Task<string?> getPaisNombreById(AcuerdosContext acuerdosContext, int paisId)
+        {
+            var pais = await getPaisById(acuerdosContext, paisId);
+            return pais?.nombre;
+        }
     }
 }

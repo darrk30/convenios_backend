@@ -2,7 +2,7 @@
 {
     public class CoordinadorExternoRequest
     {
-        public int integranteFrontendId { get; set; }
+        public int institucionId { get; set; }
         public string? nombre { get; set; }
         public string? cargo { get; set; }
         public int tipoCoordinadorExternoId { get; set; }

@@ -2,8 +2,8 @@
 {
     public class ProponenteRequest
     {
-        public int oficinaId;
-        public int coordinadorTitularId;
-        public int? coordinadorAlternoId;
+        public int oficinaId { get; set; }
+        public int coordinadorTitularId { get; set; }
+        public int? coordinadorAlternoId { get; set; }
     }
 }

@@ -15,4 +15,9 @@ namespace Util
     {
         public const int NO_ESPECIFICA = 3;
     }
+
+    public struct DefaultPagination
+    {
+        public const int limit = 10;
+    }
 }

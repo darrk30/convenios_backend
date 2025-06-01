@@ -11,5 +11,7 @@ namespace DAL.Interfaces
     public interface IAporteDA
     {
         Task<AporteBE> guardar(AcuerdosContext acuerdosContext, AporteBE aporte);
+        Task eliminarAportesByAcuerdoId(AcuerdosContext acuerdosContext, int acuerdoId);
+        Task<List<AporteBE>> getAportesByAcuerdoId(AcuerdosContext acuerdosContext, int acuerdoId);
     }
 }

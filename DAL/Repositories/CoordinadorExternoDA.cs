@@ -18,5 +18,22 @@ namespace DAL.Repositories
             await acuerdosContext.SaveChangesAsync();
             return coordinadorExterno;
         }
+        public async Task<List<CoordinadorExternoBE>> guardar(AcuerdosContext acuerdosContext, List<CoordinadorExternoBE> coordinadoresExternos)
+        {
+            await acuerdosContext.coordinadorExterno.AddRangeAsync(coordinadoresExternos);
+            await acuerdosContext.SaveChangesAsync();
+            return coordinadoresExternos;
+        }
+        public async Task eliminarCoordinadoresExternosByAcuerdoId(AcuerdosContext acuerdosContext, int acuerdoId)
+        {
+            var coordinadores = from integrante_X_Acuerdo in acuerdosContext.integrante_X_Acuerdo
+                                join coordinador in acuerdosContext.coordinadorExterno
+                                on integrante_X_Acuerdo.id equals coordinador.integrante_X_acuerdoId
+                                where integrante_X_Acuerdo.acuerdoId == acuerdoId
+                                select coordinador;
+
+            acuerdosContext.RemoveRange(coordinadores);
+            await acuerdosContext.SaveChangesAsync();
+        }
     }
 }

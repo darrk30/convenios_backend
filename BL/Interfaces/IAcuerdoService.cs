@@ -11,8 +11,9 @@ namespace BL.Interfaces
         Task<int> guardarNuevoAcuerdo(AcuerdoRequest acuerdoRequest, int tipoAcuerdoId, string nombreEntidad);
         Task actualizarAcuerdo(int acuerdoId, AcuerdoRequest acuerdoRequest, string entidadBuscada);
         Task eliminarAcuerdo(int acuerdoId, string entidadBuscada);
-        Task guardarDatosAcuerdos(int acuerdoId, DatosITPRequest convenioRequest);
-        Task guardarProponentesAcuerdo(int acuerdoId, List<ProponenteRequest> proponentesRequest);
-        Task guardarContrapartesAcuerdo(int acuerdoId, ContrapartesRequest contrapartesRequest);
+        Task actualizarDatosAcuerdos(int acuerdoId, DatosITPRequest convenioRequest);
+        Task<DatosITPResponse?> getDatosAcuerdosById(int acuerdoId);
+        Task actualizarProponentesAcuerdo(int acuerdoId, List<ProponenteRequest> proponentesRequest);
+        Task actualizarContrapartesAcuerdo(int acuerdoId, ContrapartesRequest contrapartesRequest);
     }
 }

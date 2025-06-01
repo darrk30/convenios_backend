@@ -33,5 +33,23 @@ namespace acuerdos_api.Controllers
         {
             return await _institucionService.getCombo();
         }
+
+        /// <summary>
+        /// Devuelve una única institucion según el id
+        /// </summary>
+        /// <param name="id"> Id de la institucion </param>
+        /// <response code="200"> Se retorna la institucion </response>
+        /// <response code="404"> Se retorna cuando no se encuentra la institucion con el id pasado  </response>
+        /// <response code="500"> Error interno del servidor </response>
+        [HttpGet("{id}")]
+        public async Task<InstitucionResponse> getInstitucionById(int id)
+        {
+            var res = await _institucionService.getInstitucionById(id);
+            if (res is null)
+            {
+                throw new KeyNotFoundException("No se encontró la oficina.");
+            }
+            return res;
+        }
     }
 }

@@ -11,5 +11,7 @@ namespace DAL.Interfaces
     public interface ICoordinadorProponenteDA
     {
         Task<CoordinadorProponenteBE> guardarCoordinadorProponente(AcuerdosContext acuerdosContext, CoordinadorProponenteBE coordinador);
+        Task eliminarCoordinadoresProponentesByAcuerdoId(AcuerdosContext acuerdosContext, int acuerdoId);
+        Task<List<CoordinadorProponenteBE>> getCoordinadoresProponentesByAcuerdoId(AcuerdosContext acuerdosContext, int acuerdoId);
     }
 }
