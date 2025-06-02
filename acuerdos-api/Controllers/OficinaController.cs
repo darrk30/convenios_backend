@@ -10,7 +10,7 @@ namespace acuerdos_api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class OficinaController : ControllerBase
+    public class OficinaController: ControllerBase
     {
         private readonly IOficinaOUnidadOrganicaService _oficinaOUnidadOrganicaService;
         private readonly IPersonaService _personaService;

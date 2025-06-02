@@ -11,7 +11,7 @@ namespace acuerdos_api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ComboController
+    public class ComboController: ControllerBase
     {
         private readonly IOficinaOUnidadOrganicaService _oficinaOUnidadOrganicaService;
         private readonly IModalidadConvenioService _modalidadConvenioService;

@@ -9,7 +9,7 @@ namespace acuerdos_api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ModalidadConvenioController : ControllerBase
+    public class ModalidadConvenioController: ControllerBase
     {
         private readonly IModalidadConvenioService _modalidadConvenioService;
         private readonly ILogger<ModalidadConvenioController> _logger;

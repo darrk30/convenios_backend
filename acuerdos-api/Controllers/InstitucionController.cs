@@ -10,7 +10,7 @@ namespace acuerdos_api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class InstitucionController
+    public class InstitucionController: ControllerBase
     {
         private readonly IInstitucionService _institucionService;
         private readonly ILogger<InstitucionController> _logger;
