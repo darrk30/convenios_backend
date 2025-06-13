@@ -96,7 +96,7 @@ namespace DAL.Repositories
                          && (acuerdo.tipoAcuerdoId == tipoAcuerdoId)
                          && ((queryParams.estadoAcuerdoId == null) || (acuerdo.estadoAcuerdoId == queryParams.estadoAcuerdoId))
                          && ((queryParams.modalidadConvenioId == null) || (acuerdo.modalidadConvenioId == queryParams.modalidadConvenioId))
-                         && ((queryParams.integranteId == null) || (subgroup2.integranteId == queryParams.integranteId))
+                         && ((queryParams.integranteId == null) || (subgroup2.id == queryParams.integranteId))
                          && ((queryParams.paisId == null) || (subgroup2.paisId == queryParams.paisId))
                          && ((queryParams.tipoInstitucionId == null) || (subgroup2.tipoInstitucionId == queryParams.tipoInstitucionId))
                          && ((queryParams.sectorPublicPrivadoId == null) || (subgroup2.sectorPublicPrivadoId == queryParams.sectorPublicPrivadoId))
