@@ -10,6 +10,7 @@ using DAL.Interfaces;
 using DAL.Repositories;
 using System.Reflection;
 using Entities;
+using Microsoft.AspNetCore.Authentication;
 
 namespace acuerdos_api
 {
@@ -66,6 +67,8 @@ namespace acuerdos_api
             services.AddTransient<IIntegrante_X_AcuerdoDA, Integrante_X_AcuerdoDA>();
             services.AddTransient<IAporteDA, AporteDA>();
             services.AddTransient<ICoordinadorExternoDA, CoordinadorExternoDA>();
+            
+            services.AddTransient<IReportingService, ReportingService>();
 
 
             services.AddDbContext<AcuerdosContext>(options =>
