@@ -1,0 +1,19 @@
+using System.Collections.Generic;
+using wsConvenios.Entitys;
+
+//using wsConvenios.Models.Request;
+using wsConvenios.Models;
+namespace wsConvenios.Services
+{
+    public interface IConvenioService
+    {
+        Task<IEnumerable<ConvenioResponse>> GetAllAsync();
+        Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync();
+        Task<IEnumerable<ReporteDetalladoResponse>> GetAllExportToDetalladoAsync();
+        Task<ConvenioResponse> GetByUuidAsync(Guid uuid);
+        Task<ConvenioResponse> GetByIdAsync(int id);
+        Task<ConvenioResponse> AddAsync(ConvenioRequest entidadRequest);
+        Task<ConvenioResponse> UpdateAsync(int id, ConvenioRequest entidadRequest);
+        Task DeleteAsync(int id);
+    }
+}

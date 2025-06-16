@@ -1,0 +1,132 @@
+using wsConvenios.Entitys;
+using wsConvenios.Context;
+using Microsoft.EntityFrameworkCore;
+
+namespace wsConvenios.Repositorys
+{
+    public class ConvenioRepository : IConvenioRepository
+    {
+        private readonly ApplicationDbContext _context;
+
+        public ConvenioRepository(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IQueryable<ConvenioEntity> AsQueryable()
+        {
+            return _context.ConvenioEntity.AsQueryable(); // Retorna la consulta sin ejecutarla
+        }
+
+        public async Task<IEnumerable<ConvenioEntity>> GetAllAsync()
+        {
+            var convenios = await _context.ConvenioEntity
+                                .Where(x => x.ideEstado == 1)
+                                .Include(x => x.modalidadConvenio)
+                                .Include(x => x.estadoConvenio)
+                                .Include(x => x.archivos.Where(a => a.ideEstado == 1 && a.ideTipoDocumento == 1))
+                                .Include(x => x.contrapartes.Where(c => c.ideEstado == 1))
+                                    .ThenInclude(c => c.institucion)
+                                        .ThenInclude(i => i.pais)
+                                .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1))
+                                    .ThenInclude(o => o.organoEjecutor)
+                                .OrderBy(p => p.ideConvenio)
+                                .ToListAsync();
+
+            // Ordenar archivos en memoria
+            foreach (var convenio in convenios)
+            {
+                convenio.archivos = convenio.archivos
+                    .OrderByDescending(a => a.ideArchivo)
+                    .ToList();
+            }
+
+            return convenios;
+
+            // var convenios = await _context.ConvenioEntity
+            //                     .Where(x => x.ideEstado == 1)
+            //                     .Select(x => new ConvenioEntity
+            //                     {
+            //                         ideConvenio = x.ideConvenio,
+            //                         txtConvenio = x.txtConvenio,
+            //                         // otras propiedades necesarias...
+            //                         archivos = x.archivos
+            //                             .Where(a => a.ideEstado == 1 && a.ideTipoDocumento == 1)
+            //                             .OrderByDescending(a => a.ideArchivo)
+            //                             .Take(1)
+            //                             .ToList(), // ← ToList para mantener tipo List<Archivo>
+                                    
+            //                         // otras relaciones si las necesitas...
+            //                         modalidadConvenio = x.modalidadConvenio,
+            //                         estadoConvenio = x.estadoConvenio,
+            //                         contrapartes = x.contrapartes
+            //                             .Where(c => c.ideEstado == 1)
+            //                             .ToList(),
+            //                         oficinasProponentes = x.oficinasProponentes
+            //                             .Where(o => o.ideEstado == 1)
+            //                             .ToList()
+            //                     })
+            //                     .OrderBy(x => x.ideConvenio)
+            //                     .ToListAsync();
+            // return convenios;
+
+            // return await _context.ConvenioEntity
+            //                 .Where(x => x.ideEstado == 1)
+            //                     .Include(x => x.modalidadConvenio)
+            //                     .Include(x => x.estadoConvenio)
+            //                     .Include(x => x.archivos.Where(a => a.ideEstado == 1 && a.ideTipoDocumento == 1))
+            //                     //.Include(x => x.organoEjecutor)
+            //                     .Include(x => x.contrapartes.Where(c => c.ideEstado == 1))
+            //                         .ThenInclude(c => c.institucion)
+            //                             .ThenInclude(x => x.pais)
+            //                     .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1)) // aquí incluyes la colección
+            //                         .ThenInclude(o => o.organoEjecutor)
+            //                 .OrderBy(p => p.ideConvenio).ToListAsync();
+        }
+
+        public async Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync()
+        {
+            return await _context.VwReporteResumenEntity.OrderBy(p => p.ideConvenio).ToListAsync();
+        }
+
+        public async Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync()
+        {
+            return await _context.VwReporteDetalladoEntity.OrderBy(p => p.ideConvenio).ToListAsync();
+        }
+
+        public async Task<ConvenioEntity> GetByUuidAsync(Guid uuid)
+        {
+            return await _context.ConvenioEntity.Where(x => x.uuid == uuid && x.ideEstado == 1).FirstOrDefaultAsync();
+        }
+
+        public async Task<ConvenioEntity> GetByIdAsync(int id)
+        {
+            return await _context.ConvenioEntity.FindAsync(id);
+        }
+
+        public async Task<ConvenioEntity> AddAsync(ConvenioEntity entidad)
+        {
+            entidad.ideEstado = 1;
+            await _context.ConvenioEntity.AddAsync(entidad);
+            await _context.SaveChangesAsync();
+            return entidad;
+        }
+
+        public async Task<ConvenioEntity> UpdateAsync(ConvenioEntity entidad)
+        {
+            _context.ConvenioEntity.Update(entidad);
+            await _context.SaveChangesAsync();
+            return entidad;
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entidad = await GetByIdAsync(id);
+            if (entidad != null)
+            {
+                entidad.ideEstado = 0;
+                await UpdateAsync(entidad);
+            }
+        }
+    }
+}
