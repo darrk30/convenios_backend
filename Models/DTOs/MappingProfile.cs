@@ -56,6 +56,10 @@ namespace wsConvenios.Models.DTOs
             CreateMap<TipoCoordinadorEntity, TipoCoordinadorResponse>();
             CreateMap<TipoCoordinadorResponse, TipoCoordinadorEntity>();
 
+            CreateMap<TipoConvenioRequest, TipoConvenioEntity>();
+            CreateMap<TipoConvenioEntity, TipoConvenioResponse>();
+            CreateMap<TipoConvenioResponse, TipoConvenioEntity>();
+
             CreateMap<EstadoConvenioRequest, EstadoConvenioEntity>();
             CreateMap<EstadoConvenioEntity, EstadoConvenioResponse>();
             CreateMap<EstadoConvenioResponse, EstadoConvenioEntity>();

@@ -16,6 +16,11 @@ namespace wsConvenios.Entitys
         [ForeignKey("ideModalidadConvenio")]
         public virtual ModalidadConvenioEntity? modalidadConvenio { get; set; }
 
+        [Column("ideTipoConvenio")]
+        public int? ideTipoConvenio { get; set; }
+        [ForeignKey("ideTipoConvenio")]
+        public virtual TipoConvenioEntity? tipoConvenio { get; set; }
+
         [Column("txtConvenio")]
         [StringLength(255)]
         public string? txtConvenio { get; set; }

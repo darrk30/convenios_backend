@@ -79,6 +79,7 @@ namespace wsConvenios.Services
             
             entidad.ideEstadoConvenio = entidadRequest.ideEstadoConvenio;
             entidad.ideModalidadConvenio = entidadRequest.ideModalidadConvenio;
+            entidad.ideTipoConvenio = entidadRequest.ideTipoConvenio;
             entidad.txtConvenio = entidadRequest.txtConvenio;
             entidad.txtObjetivoConvenio = entidadRequest.txtObjetivoConvenio;
             entidad.fecSuscripcion = entidadRequest.fecSuscripcion;
@@ -89,6 +90,7 @@ namespace wsConvenios.Services
             entidad.fecInicioRenovacion = entidadRequest.fecInicioRenovacion;
             entidad.fecFinRenovacion = entidadRequest.fecFinRenovacion;
             entidad.txtObservacion = entidadRequest.txtObservacion;
+            entidad.uuid = entidadRequest.uuid;
             // entidad.ideOficinaProponente = entidadRequest.ideOficinaProponente;
             // entidad.numAporteMonetario = entidadRequest.numAporteMonetario;
             // entidad.numAporteNoMonetario = entidadRequest.numAporteNoMonetario;

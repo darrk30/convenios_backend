@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios\\wsConvenios.csproj": {}
+    "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios.csproj": {}
   },
   "projects": {
-    "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios\\wsConvenios.csproj": {
+    "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios\\wsConvenios.csproj",
+        "projectUniqueName": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios.csproj",
         "projectName": "wsConvenios",
-        "projectPath": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios\\wsConvenios.csproj",
+        "projectPath": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios.csproj",
         "packagesPath": "C:\\Users\\CESAR\\.nuget\\packages\\",
-        "outputPath": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wsConvenios\\obj\\",
+        "outputPath": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\CESAR\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -122,9 +122,21 @@
               "target": "Package",
               "version": "[1.10.0, )"
             },
+            "PdfSharp-MigraDoc-GDI": {
+              "target": "Package",
+              "version": "[6.2.0, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.6.2, )"
+            },
+            "iTextSharp": {
+              "target": "Package",
+              "version": "[5.5.13.4, )"
+            },
+            "itext7": {
+              "target": "Package",
+              "version": "[9.2.0, )"
             }
           },
           "imports": [

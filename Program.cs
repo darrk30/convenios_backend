@@ -148,6 +148,12 @@ builder.Services.AddScoped<IEvaluacionAnualPlanTrabajoService, EvaluacionAnualPl
 
 builder.Services.AddScoped<IOficinaProponenteRepository, OficinaProponenteRepository>();
 builder.Services.AddScoped<IOficinaProponenteService, OficinaProponenteService>();
+
+builder.Services.AddScoped<IReporteRepository, ReporteRepository>();
+builder.Services.AddScoped<IReporteService, ReporteService>();
+
+builder.Services.AddScoped<ITipoConvenioRepository, TipoConvenioRepository>();
+builder.Services.AddScoped<ITipoConvenioService, TipoConvenioService>();
 //builder.Services.AddControllers();
 builder.Services.AddControllers(opt =>
 {

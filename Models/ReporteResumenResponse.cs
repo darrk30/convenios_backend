@@ -6,6 +6,7 @@ namespace wsConvenios.Models
         public int? ideConvenio { get; set; }
         public string? txtInstitucion { get; set; }
         public string? txtPais { get; set; }
+        public string? txtTipoConvenio { get; set; }
         public string? txtModalidadConvenio { get; set; }
         public string? txtConvenio { get; set; }
         public string? txtObjetivoConvenio { get; set; }

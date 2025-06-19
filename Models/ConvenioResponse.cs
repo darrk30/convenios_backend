@@ -6,6 +6,8 @@ namespace wsConvenios.Models
         public int ideConvenio { get; set; }
         public int? ideModalidadConvenio { get; set; }
         public virtual ModalidadConvenioResponse? modalidadConvenio { get; set; }
+        public int? ideTipoConvenio { get; set; }
+        public virtual TipoConvenioResponse? tipoConvenio { get; set; }
         public int? ideEstadoConvenio { get; set; }
         public virtual EstadoConvenioResponse? estadoConvenio { get; set; }
         public string? txtConvenio { get; set; }

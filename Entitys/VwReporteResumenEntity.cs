@@ -10,13 +10,15 @@ namespace wsConvenios.Entitys
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         [Column("ideContraparte")]
-        public int ideContraparte { get; set; }
+        public long ideContraparte { get; set; }
         [Column("ideConvenio")]
         public int? ideConvenio { get; set; }
         [Column("txtInstitucion")]
         public string? txtInstitucion { get; set; }
         [Column("txtPais")]
         public string? txtPais { get; set; }
+        [Column("txtTipoConvenio")]
+        public string? txtTipoConvenio { get; set; }
         [Column("txtModalidadConvenio")]
         public string? txtModalidadConvenio { get; set; }
         [Column("txtConvenio")]

@@ -22,6 +22,7 @@ namespace wsConvenios.Repositorys
         {
             var convenios = await _context.ConvenioEntity
                                 .Where(x => x.ideEstado == 1)
+                                .Include(x => x.tipoConvenio)
                                 .Include(x => x.modalidadConvenio)
                                 .Include(x => x.estadoConvenio)
                                 .Include(x => x.archivos.Where(a => a.ideEstado == 1 && a.ideTipoDocumento == 1))
