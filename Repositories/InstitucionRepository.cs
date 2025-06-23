@@ -20,7 +20,13 @@ namespace wsConvenios.Repositorys
 
         public async Task<IEnumerable<InstitucionEntity>> GetAllAsync()
         {
-            return await _context.InstitucionEntity.OrderBy(p => p.ideInstitucion).ToListAsync();
+            return await _context.InstitucionEntity
+                        .Where(x => x.ideEstado == 1)
+                        .Include(x => x.pais)
+                        .Include(x => x.tipoInstitucion)
+                        .Include(x => x.sectorInstitucion)
+                        .OrderBy(p => p.ideInstitucion)
+                        .ToListAsync();
         }
 
         public async Task<InstitucionEntity> GetByIdAsync(int id)
@@ -30,6 +36,7 @@ namespace wsConvenios.Repositorys
 
         public async Task<InstitucionEntity> AddAsync(InstitucionEntity entidad)
         {
+            entidad.ideEstado = 1;
             await _context.InstitucionEntity.AddAsync(entidad);
             await _context.SaveChangesAsync();
             return entidad;
@@ -47,7 +54,7 @@ namespace wsConvenios.Repositorys
             var entidad = await GetByIdAsync(id);
             if (entidad != null)
             {
-                entidad.ideEstado = 1;
+                entidad.ideEstado = 0;
                 await UpdateAsync(entidad);
             }
         }

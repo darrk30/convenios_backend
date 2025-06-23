@@ -56,7 +56,7 @@ namespace wsConvenios.Controllers
                 rpta.exitoso = true;
                 rpta.respuesta = 1;
                 rpta.mensaje = "";
-                rpta.datos = entidad;
+                rpta.dato = entidad;
             }
             catch
             {

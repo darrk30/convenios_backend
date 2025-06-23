@@ -71,7 +71,7 @@ builder.Services.AddOpenTelemetry()
         metrics
             .AddAspNetCoreInstrumentation()
             .AddHttpClientInstrumentation();
-            //.AddConsoleExporter();
+        //.AddConsoleExporter();
         //metrics.AddOtlpExporter(options => options.Endpoint = new Uri("http://localhost:18889"));
         metrics.AddOtlpExporter(options => {
             options.Endpoint = new Uri("http://localhost:4317");
@@ -133,6 +133,12 @@ builder.Services.AddScoped<IContraparteCoordinadorService, ContraparteCoordinado
 
 builder.Services.AddScoped<ITipoCoordinadorRepository, TipoCoordinadorRepository>();
 builder.Services.AddScoped<ITipoCoordinadorService, TipoCoordinadorService>();
+
+builder.Services.AddScoped<ITipoInstitucionRepository, TipoInstitucionRepository>();
+builder.Services.AddScoped<ITipoInstitucionService, TipoInstitucionService>();
+
+builder.Services.AddScoped<ISectorInstitucionRepository, SectorInstitucionRepository>();
+builder.Services.AddScoped<ISectorInstitucionService, SectorInstitucionService>();
 
 builder.Services.AddScoped<IEstadoConvenioRepository, EstadoConvenioRepository>();
 builder.Services.AddScoped<IEstadoConvenioService, EstadoConvenioService>();

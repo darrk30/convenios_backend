@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6c8953bce1fd38ef3b0e5cd272b10a153c33f7f0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e406e2d3a6d703cadb8ef395aad940f83453cb58")]
 [assembly: System.Reflection.AssemblyProductAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

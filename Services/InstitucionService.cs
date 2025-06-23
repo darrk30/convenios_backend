@@ -55,6 +55,10 @@ namespace wsConvenios.Services
             
             entidad.txtCodigoInstitucion = entidadRequest.txtCodigoInstitucion;
             entidad.txtInstitucion = entidadRequest.txtInstitucion;
+            entidad.idePais = entidadRequest.idePais;
+            entidad.ideTipoInstitucion = entidadRequest.ideTipoInstitucion;
+            entidad.ideSectorInstitucion = entidadRequest.ideSectorInstitucion;
+            entidad.numIdentificadorFiscal = entidadRequest.numIdentificadorFiscal;
 
             await _institucionRepository.UpdateAsync(entidad);
 
