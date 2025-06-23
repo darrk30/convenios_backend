@@ -1,42 +1,6 @@
 {
   "Files": [
     {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\base_legal\\9c00b572-3b0d-41be-8682-1c541bf6823a.pdf",
-      "PackagePath": "staticwebassets\\base_legal\\9c00b572-3b0d-41be-8682-1c541bf6823a.pdf"
-    },
-    {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\base_legal\\9d5d85e8-79d7-4971-af9c-3a0c7880e081.pdf",
-      "PackagePath": "staticwebassets\\base_legal\\9d5d85e8-79d7-4971-af9c-3a0c7880e081.pdf"
-    },
-    {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\base_legal\\abaef875-a605-47df-95c6-ebb67945856c.pdf",
-      "PackagePath": "staticwebassets\\base_legal\\abaef875-a605-47df-95c6-ebb67945856c.pdf"
-    },
-    {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\base_legal\\c26cc476-f6ef-4907-8cd7-eaae7931a460.pdf",
-      "PackagePath": "staticwebassets\\base_legal\\c26cc476-f6ef-4907-8cd7-eaae7931a460.pdf"
-    },
-    {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\base_legal\\c699c6f0-92a6-45c9-8656-c2131b0edea5.pdf",
-      "PackagePath": "staticwebassets\\base_legal\\c699c6f0-92a6-45c9-8656-c2131b0edea5.pdf"
-    },
-    {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\base_legal\\d515a287-541d-443c-8457-722d3942b5bf.pdf",
-      "PackagePath": "staticwebassets\\base_legal\\d515a287-541d-443c-8457-722d3942b5bf.pdf"
-    },
-    {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\base_legal\\d99703af-c4a2-4cd4-ad78-9d73a59de794.pdf",
-      "PackagePath": "staticwebassets\\base_legal\\d99703af-c4a2-4cd4-ad78-9d73a59de794.pdf"
-    },
-    {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\base_legal\\f118b7c9-ed81-4899-93f5-45c4fa27199f.pdf",
-      "PackagePath": "staticwebassets\\base_legal\\f118b7c9-ed81-4899-93f5-45c4fa27199f.pdf"
-    },
-    {
-      "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\evaluacion_anual_plan_trabajo\\785a8b38-9b36-4217-a6d2-4a6e799f600d.pdf",
-      "PackagePath": "staticwebassets\\evaluacion_anual_plan_trabajo\\785a8b38-9b36-4217-a6d2-4a6e799f600d.pdf"
-    },
-    {
       "Id": "D:\\Trabajo\\Proyectos\\ITP\\Desarrollos\\CONVENIOS\\backend\\wwwroot\\img\\login-itp.png",
       "PackagePath": "staticwebassets\\img\\login-itp.png"
     },

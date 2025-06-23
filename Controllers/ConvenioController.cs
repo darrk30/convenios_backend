@@ -531,15 +531,15 @@ namespace wsConvenios.Controllers
                 row.Borders.Color = Colors.Black;
     
                 row.Cells[0].AddParagraph(index.ToString());
-                row.Cells[1].AddParagraph(item.txtInstitucion);
-                row.Cells[2].AddParagraph(item.txtPais);
+                row.Cells[1].AddParagraph(item.txtInstitucion?? "");
+                row.Cells[2].AddParagraph(item.txtPais?? "");
                 row.Cells[3].AddParagraph(item.txtTipoConvenio?? "");
-                row.Cells[4].AddParagraph(item.txtConvenio);
-                row.Cells[5].AddParagraph(item.txtObjetivoConvenio);
+                row.Cells[4].AddParagraph(item.txtConvenio?? "");
+                row.Cells[5].AddParagraph(item.txtObjetivoConvenio?? "");
                 row.Cells[6].AddParagraph(item.numAporteMonetario.ToString());
                 row.Cells[7].AddParagraph(item.fecInicio ?? "");
                 row.Cells[8].AddParagraph(item.fecFinalizacion ?? "");
-                row.Cells[9].AddParagraph(item.txtOficina);
+                row.Cells[9].AddParagraph(item.txtOficina?? "");
                 index++;
             }
 
