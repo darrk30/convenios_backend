@@ -38,6 +38,8 @@ namespace wsConvenios.Context
         public DbSet<PersonaEntity> PersonaEntity { get; set; }
         public DbSet<ResultadoEntity> ResultadoEntity { get; set; }
         public DbSet<TipoCoordinadorEntity> TipoCoordinadorEntity { get; set; }
+        public DbSet<TipoInstitucionEntity> TipoInstitucionEntity { get; set; }
+        public DbSet<SectorInstitucionEntity> SectorInstitucionEntity { get; set; }
         public DbSet<TipoConvenioEntity> TipoConvenioEntity { get; set; }
         public DbSet<TipoDocumentoEntity> TipoDocumentoEntity { get; set; }
         public DbSet<EvaluacionAnualEntity> EvaluacionAnualEntity { get; set; }
