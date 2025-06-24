@@ -1,6 +1,9 @@
 using wsConvenios.Entitys;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
+using wsConvenios.Models;
+using System.Linq;
+using Google.Protobuf.WellKnownTypes;
 
 namespace wsConvenios.Repositorys
 {
@@ -85,14 +88,66 @@ namespace wsConvenios.Repositorys
             //                 .OrderBy(p => p.ideConvenio).ToListAsync();
         }
 
-        public async Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync()
+        private async Task<IEnumerable<int>> GetConveniosIds(ReportingQuery filterData)
         {
-            return await _context.VwReporteResumenEntity.OrderBy(p => p.ideConvenio).ToListAsync();
+            var allConvenios = await _context.ConvenioEntity
+                                    .Include(c => c.contrapartes)
+                                        .ThenInclude(cont=>cont.institucion)
+                                    .Include(c => c.oficinasProponentes)
+                                    .ToListAsync();
+
+            var conveniosIds = allConvenios
+                                .Where(c =>
+                                    c.ideEstado == 1 &&
+                                    ((filterData.ideEstadoConvenio == null) ||
+                                    c.ideEstadoConvenio == filterData.ideEstadoConvenio)
+                                    && ((filterData.ideTipoConvenio == null) ||
+                                    (c.ideTipoConvenio.HasValue && filterData.ideTipoConvenio.Contains(c.ideTipoConvenio.Value)))
+                                    && ((filterData.ideAnio == null) ||
+                                    (c.fecInicio.HasValue && filterData.ideAnio.Contains(c.fecInicio.Value.Year)))
+                                )
+                                .Where(c => (filterData.idePais == null) ||
+                                    (
+                                    (c.contrapartes != null) &&
+                                    c.contrapartes.Any((con) => filterData.idePais.Contains(con.institucion.idePais??0))
+                                    )
+                                )                                
+                                .Where(c => (filterData.ideContraparte == null) ||
+                                    (
+                                    (c.contrapartes != null) &&
+                                    c.contrapartes.Any((con) => filterData.ideContraparte.Contains(con.ideContraparte))
+                                    )
+                                )
+                                .Where(c => (filterData.ideOrganoEjecutor == null) ||
+                                    (
+                                    (c.oficinasProponentes != null) &&
+                                    c.oficinasProponentes.Any((o) => filterData.ideOrganoEjecutor.Contains(o.ideOficinaProponente))
+                                    )
+                                )
+                                .Select((c) => c.ideConvenio).ToList();
+            return conveniosIds;
         }
 
-        public async Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync()
+        public async Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync(ReportingQuery filterData)
         {
-            return await _context.VwReporteDetalladoEntity.OrderBy(p => p.ideConvenio).ToListAsync();
+            var conveniosIds = await GetConveniosIds(filterData);
+
+            var convenios = await _context.VwReporteResumenEntity
+                        .OrderBy(p => p.ideConvenio)
+                        .ToListAsync();
+
+            return convenios.Where(r => conveniosIds != null && conveniosIds.Contains(r.ideConvenio.Value));
+
+        }
+
+        public async Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync(ReportingQuery filterData)
+        {
+            var conveniosIds = await GetConveniosIds(filterData);
+
+            var convenios = await _context.VwReporteDetalladoEntity
+                            .OrderBy(p => p.ideConvenio)
+                            .ToListAsync();
+            return convenios.Where(r => conveniosIds != null && conveniosIds.Contains(r.ideConvenio));
         }
 
         public async Task<ConvenioEntity> GetByUuidAsync(Guid uuid)

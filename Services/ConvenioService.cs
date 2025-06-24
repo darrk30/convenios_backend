@@ -30,16 +30,16 @@ namespace wsConvenios.Services
             return _mapper.Map<List<ConvenioResponse>>(lista);
         }
 
-        public async Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync()
+        public async Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync(ReportingQuery filterData)
         {
-            var lista = await _convenioRepository.GetAllExportToResumenAsync();
+            var lista = await _convenioRepository.GetAllExportToResumenAsync(filterData);
 
             return _mapper.Map<List<ReporteResumenResponse>>(lista);
         }
 
-        public async Task<IEnumerable<ReporteDetalladoResponse>> GetAllExportToDetalladoAsync()
+        public async Task<IEnumerable<ReporteDetalladoResponse>> GetAllExportToDetalladoAsync(ReportingQuery filterData)
         {
-            var lista = await _convenioRepository.GetAllExportToDetalladoAsync();
+            var lista = await _convenioRepository.GetAllExportToDetalladoAsync(filterData);
 
             return _mapper.Map<List<ReporteDetalladoResponse>>(lista);
         }

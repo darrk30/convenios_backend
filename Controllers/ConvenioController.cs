@@ -256,11 +256,11 @@ namespace wsConvenios.Controllers
         }
 
         [HttpGet("export-to-excel-resumen")]
-        public async Task<ActionResult> ExportToExcelResumen()
+        public async Task<ActionResult> ExportToExcelResumen([FromQuery] ReportingQuery filterData)
         {
             //Respuesta rpta = new Respuesta();
             // Obtener datos filtrados de la entidad
-            var datos = await _convenioService.GetAllExportToResumenAsync();
+            var datos = await _convenioService.GetAllExportToResumenAsync(filterData);
 
             if (datos == null || datos.Count() == 0)
             {
@@ -427,9 +427,9 @@ namespace wsConvenios.Controllers
 
         [AllowAnonymous]
         [HttpGet("export-to-pdf-resumen")]
-        public IActionResult ExportToPdfResumen()
+        public IActionResult ExportToPdfResumen([FromQuery] ReportingQuery filterData)
         {
-            var datos = _convenioService.GetAllExportToResumenAsync().Result;
+            var datos = _convenioService.GetAllExportToResumenAsync(filterData).Result;
             if (datos == null || !datos.Any())
                 return NotFound("No se encontraron registros.");
 
@@ -558,11 +558,11 @@ namespace wsConvenios.Controllers
         }
 
         [HttpGet("export-to-excel")]
-        public async Task<ActionResult> ExportToExcel()
+        public async Task<ActionResult> ExportToExcel([FromQuery] ReportingQuery filterData)
         {
             //Respuesta rpta = new Respuesta();
             // Obtener datos filtrados de la entidad
-            var datos = await _convenioService.GetAllExportToDetalladoAsync();
+            var datos = await _convenioService.GetAllExportToDetalladoAsync(filterData);
 
             if (datos == null || datos.Count() == 0)
             {
