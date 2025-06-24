@@ -13,7 +13,7 @@ namespace wsConvenios.Entitys
         public int ideContraparte { get; set; }
 
         [Column("ideConvenio")]
-        public int? ideConvenio { get; set; }
+        public int ideConvenio { get; set; }
 
         [Column("txtInstitucion")]
         public string? txtInstitucion { get; set; }

@@ -1,4 +1,5 @@
 using wsConvenios.Entitys;
+using wsConvenios.Models;
 
 
 namespace wsConvenios.Repositorys
@@ -6,8 +7,8 @@ namespace wsConvenios.Repositorys
     public interface IConvenioRepository
     {
         IQueryable<ConvenioEntity> AsQueryable();
-        Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync();
-        Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync();
+        Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync(ReportingQuery filterData);
+        Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync(ReportingQuery filterData);
         Task<IEnumerable<ConvenioEntity>> GetAllAsync();
         Task<ConvenioEntity> GetByUuidAsync(Guid uuid);
         Task<ConvenioEntity> GetByIdAsync(int id);
