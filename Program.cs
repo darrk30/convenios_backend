@@ -20,6 +20,7 @@ using OpenTelemetry.Instrumentation.Http;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Logs;
+using wsConvenios.Models;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -160,6 +161,10 @@ builder.Services.AddScoped<IReporteService, ReporteService>();
 
 builder.Services.AddScoped<ITipoConvenioRepository, TipoConvenioRepository>();
 builder.Services.AddScoped<ITipoConvenioService, TipoConvenioService>();
+
+builder.Services.Configure<CorreoConfiguracion>(
+    builder.Configuration.GetSection("EmailSettings"));
+builder.Services.AddTransient<ICorreoService, CorreoService>();
 //builder.Services.AddControllers();
 builder.Services.AddControllers(opt =>
 {
