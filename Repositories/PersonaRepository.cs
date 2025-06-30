@@ -33,6 +33,11 @@ namespace wsConvenios.Repositorys
             return await _context.PersonaEntity.FindAsync(id);
         }
 
+        public async Task<PersonaEntity> GetByEmailItpAsync(string email)
+        {
+            return await _context.PersonaEntity.Where((p)=> p.txtEmailItp == email).FirstOrDefaultAsync();
+        }
+
         public async Task<PersonaEntity> AddAsync(PersonaEntity entidad)
         {
             await _context.PersonaEntity.AddAsync(entidad);

@@ -20,6 +20,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace wsConvenios.Controllers
 {
+    [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR,CONVENIOS_ROL_COORDINADOR,CONVENIOS_ROL_SUPERVISOR")]
     [ApiController]
     [Route("api/convenio")]
     public class ConvenioController : ControllerBase
@@ -80,6 +81,7 @@ namespace wsConvenios.Controllers
             return rpta;
         }
 
+        [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR")]
         [HttpPost]
         public async Task<ActionResult<RespuestaResponse>> AddAsync([FromForm] ConvenioRequest entidadRequest)
         {
@@ -124,7 +126,7 @@ namespace wsConvenios.Controllers
         }
 
 
-
+        [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR")]
         [HttpPut("{id}")]
         public async Task<ActionResult<RespuestaResponse>> UpdateAsync(int id, [FromForm] ConvenioRequest entidadRequest)
         {
@@ -180,7 +182,7 @@ namespace wsConvenios.Controllers
             return rpta;
         }
 
-
+        [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<RespuestaResponse>> DeleteAsync(int id)
         {
@@ -425,7 +427,6 @@ namespace wsConvenios.Controllers
             }
         }
 
-        [AllowAnonymous]
         [HttpGet("export-to-pdf-resumen")]
         public IActionResult ExportToPdfResumen([FromQuery] ReportingQuery filterData)
         {

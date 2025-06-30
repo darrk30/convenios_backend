@@ -4,16 +4,20 @@ using Microsoft.EntityFrameworkCore;
 using wsConvenios.Models;
 using System.Linq;
 using Google.Protobuf.WellKnownTypes;
+using wsConvenios.Services;
+using System.Security.Claims;
 
 namespace wsConvenios.Repositorys
 {
     public class ConvenioRepository : IConvenioRepository
     {
         private readonly ApplicationDbContext _context;
+        private readonly IUserPrincipalService _userPrincipalService;
 
-        public ConvenioRepository(ApplicationDbContext context)
+        public ConvenioRepository(ApplicationDbContext context, IUserPrincipalService userPrincipalService)
         {
             _context = context;
+            _userPrincipalService = userPrincipalService;
         }
 
         public IQueryable<ConvenioEntity> AsQueryable()
@@ -36,6 +40,20 @@ namespace wsConvenios.Repositorys
                                     .ThenInclude(o => o.organoEjecutor)
                                 .OrderBy(p => p.ideConvenio)
                                 .ToListAsync();
+
+            var user = _userPrincipalService.GetCurrentUser();
+            if (user.IsInRole("CONVENIOS_ROL_COORDINADOR") && !user.IsInRole("CONVENIOS_ROL_SUPERVISOR") && !user.IsInRole("CONVENIOS_ROL_ADMINISTRADOR"))
+            {
+                Int32.TryParse(user.FindFirstValue("personaId"), out int personaId);
+
+                convenios = convenios.Where((c) => (c.oficinasProponentes is not null) &&
+                                                    c.oficinasProponentes
+                                                    .AsEnumerable()
+                                                    .Any((o) => (o.ideCoordinadorTitular == personaId) 
+                                                    || (o.ideCoordinadorAlterno == personaId)
+                                                    )
+                                      ).ToList();
+            }
 
             // Ordenar archivos en memoria
             foreach (var convenio in convenios)

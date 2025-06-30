@@ -1,16 +1,20 @@
 using wsConvenios.Entitys;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
+using wsConvenios.Services;
+using System.Security.Claims;
 
 namespace wsConvenios.Repositorys
 {
     public class EvaluacionAnualRepository : IEvaluacionAnualRepository
     {
         private readonly ApplicationDbContext _context;
+        private readonly IUserPrincipalService _userPrincipalService;
 
-        public EvaluacionAnualRepository(ApplicationDbContext context)
+        public EvaluacionAnualRepository(ApplicationDbContext context, IUserPrincipalService userPrincipalService)
         {
             _context = context;
+            _userPrincipalService = userPrincipalService;
         }
 
         public IQueryable<EvaluacionAnualEntity> AsQueryable()
@@ -25,7 +29,28 @@ namespace wsConvenios.Repositorys
 
         public async Task<IEnumerable<EvaluacionAnualEntity>> GetAllAsync()
         {
-            return await _context.EvaluacionAnualEntity.Where(x => x.ideEstado == 1).Include(x => x.convenio).OrderBy(p => p.ideEvaluacionAnual).ToListAsync();
+            var evaluaciones = await _context.EvaluacionAnualEntity
+                                     .Where(x => x.ideEstado == 1)
+                                     .Include(x => x.convenio)
+                                        .ThenInclude(c => c.oficinasProponentes)
+                                     .OrderBy(p => p.ideEvaluacionAnual)
+                                     .ToListAsync();
+
+            var user = _userPrincipalService.GetCurrentUser();
+            if (user.IsInRole("CONVENIOS_ROL_COORDINADOR") && !user.IsInRole("CONVENIOS_ROL_SUPERVISOR") && !user.IsInRole("CONVENIOS_ROL_ADMINISTRADOR"))
+            {
+                Int32.TryParse(user.FindFirstValue("personaId"), out int personaId);
+
+                evaluaciones = evaluaciones.Where((e) => (e.convenio is not null) &&
+                                                    (e.convenio.oficinasProponentes is not null) &&
+                                                    e.convenio.oficinasProponentes
+                                                    .AsEnumerable()
+                                                    .Any((o) => (o.ideCoordinadorTitular == personaId)
+                                                    || (o.ideCoordinadorAlterno == personaId)
+                                                    )
+                                            ).ToList();
+            }
+            return evaluaciones;
         }
 
         public async Task<EvaluacionAnualEntity> GetByIdAsync(int id)

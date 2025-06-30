@@ -4,9 +4,11 @@ using wsConvenios.Models;
 using wsConvenios.Repositorys;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace wsConvenios.Controllers
-{   
+{
+    [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR,CONVENIOS_ROL_COORDINADOR,CONVENIOS_ROL_SUPERVISOR")]
     [ApiController]
     [Route("api/sector-institucion")]
     public class SectorInstitucionController  : ControllerBase

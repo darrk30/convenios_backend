@@ -4,9 +4,11 @@ using wsConvenios.Models;
 using wsConvenios.Repositorys;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace wsConvenios.Controllers
-{   
+{
+    [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR,CONVENIOS_ROL_COORDINADOR,CONVENIOS_ROL_SUPERVISOR")]
     [ApiController]
     [Route("api/tipo-documento")]
     public class TipoDocumentoController  : ControllerBase
@@ -67,6 +69,7 @@ namespace wsConvenios.Controllers
             return rpta;
         }
 
+        [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR")]
         [HttpPost]
         public async Task<ActionResult<RespuestaResponse>> AddAsync(TipoDocumentoRequest entidadRequest)
         {
@@ -90,7 +93,7 @@ namespace wsConvenios.Controllers
         }
 
 
-        
+        [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR")]
         [HttpPut("{id}")]
         public async Task<ActionResult<RespuestaResponse>> UpdateAsync(int id, TipoDocumentoRequest entidadRequest)
         {
@@ -112,7 +115,7 @@ namespace wsConvenios.Controllers
             return rpta;
         }
 
-
+        [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<RespuestaResponse>> DeleteAsync(int id)
         {

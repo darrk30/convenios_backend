@@ -5,9 +5,11 @@ using wsConvenios.Repositorys;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
+using Microsoft.AspNetCore.Authorization;
 
 namespace wsConvenios.Controllers
 {
+    [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR,CONVENIOS_ROL_COORDINADOR,CONVENIOS_ROL_SUPERVISOR")]
     [ApiController]
     [Route("api/reporte")]
     public class ReporteController : ControllerBase
@@ -23,7 +25,7 @@ namespace wsConvenios.Controllers
         public async Task<ActionResult<DashboardConveniosResponse>> GetRangoAnios()
         {
             RespuestaResponse rpta = new RespuestaResponse();
-            
+
             var result = await _reporteService.ObtenerDashboardConveniosAsync();
             return Ok(result);
             // try

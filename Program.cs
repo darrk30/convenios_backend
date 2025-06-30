@@ -21,6 +21,7 @@ using OpenTelemetry.Resources;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Logs;
 using wsConvenios.Models;
+using Microsoft.AspNetCore.Authentication;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -102,6 +103,8 @@ builder.Logging.AddOpenTelemetry(logging => {
     });
 });
 
+builder.Services.AddTransient<IClaimsTransformation, ClaimsTransformationService>();
+
 builder.Services.AddScoped<IConvenioRepository, ConvenioRepository>();
 builder.Services.AddScoped<IConvenioService, ConvenioService>();
 
@@ -161,6 +164,7 @@ builder.Services.AddScoped<IReporteService, ReporteService>();
 
 builder.Services.AddScoped<ITipoConvenioRepository, TipoConvenioRepository>();
 builder.Services.AddScoped<ITipoConvenioService, TipoConvenioService>();
+builder.Services.AddScoped<IUserPrincipalService, UserPrincipalService>();
 
 builder.Services.Configure<CorreoConfiguracion>(
     builder.Configuration.GetSection("EmailSettings"));

@@ -16,5 +16,7 @@ namespace wsConvenios.Entitys
 		public string? txtApellidos { get; set; }
 		[Column("ideOficina")]
 		public int? ideOficina { get; set; }
-	}
+        [Column("txtEmailItp")]
+        public string? txtEmailItp { get; set; }
+    }
 }
