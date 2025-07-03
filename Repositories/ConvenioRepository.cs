@@ -36,8 +36,18 @@ namespace wsConvenios.Repositorys
                                 .Include(x => x.contrapartes.Where(c => c.ideEstado == 1))
                                     .ThenInclude(c => c.institucion)
                                         .ThenInclude(i => i.pais)
+                                .Include(x => x.contrapartes.Where(c => c.ideEstado == 1))
+                                    .ThenInclude(c => c.institucion)
+                                        .ThenInclude(i => i.tipoInstitucion)
+                                .Include(x => x.contrapartes.Where(c => c.ideEstado == 1))
+                                    .ThenInclude(c => c.institucion)
+                                        .ThenInclude(i => i.sectorInstitucion)
                                 .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1))
                                     .ThenInclude(o => o.organoEjecutor)
+                                .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1))
+                                    .ThenInclude(o => o.personaTitular)
+                               .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1))
+                                    .ThenInclude(o => o.personaAlterno)
                                 .OrderBy(p => p.ideConvenio)
                                 .ToListAsync();
 

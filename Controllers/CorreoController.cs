@@ -10,7 +10,7 @@ namespace wsConvenios.Controllers
 {
     [ApiController]
     [Route("api/correo")]
-    [AllowAnonymous]
+    [NonController] // Para desactivar este API, no creo que lo necesite de momento
     public class CorreoController : ControllerBase
     {
         private readonly ICorreoService _correoService;
@@ -26,7 +26,7 @@ namespace wsConvenios.Controllers
             RespuestaResponse rpta = new RespuestaResponse();
             // try
             // {
-            await _correoService.EnviarCorreoAsync("cesar.gago.egocheaga@gmail.com", "Convenios", "Bienvenidos");
+            await _correoService.EnviarCorreoAsync("castro.alejandro@pucp.edu.pe", "Convenios", "Bienvenidos");
 
             rpta.exitoso = true;
             rpta.respuesta = 1;
