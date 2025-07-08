@@ -36,7 +36,7 @@ builder.Services
     .AddJwtBearer("Bearer", options =>
     {
         //options.Authority = "https://sso-dev.itp.gob.pe:8080/realms/itp";
-        options.Authority = "https://sso-dev.itp.gob.pe:8080/realms/itp";
+        options.Authority = builder.Configuration["Sso:Url"];  //"https://sso-dev.itp.gob.pe:8080/realms/itp";
         options.RequireHttpsMetadata = false; // solo si estás en local
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -63,7 +63,10 @@ IMapper mapper = mapperConfig.CreateMapper();
 builder.Services.AddSingleton(mapper);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-   options.UseSqlServer(Environment.GetEnvironmentVariable("DefaultConnectionITPSISCONVENIOS"))
+   options.UseSqlServer(
+    //Environment.GetEnvironmentVariable("DefaultConnectionITPSISCONVENIOS")
+    builder.Configuration.GetConnectionString("DefaultConnectionITPSISCONVENIOS")
+    )
 );
 
 builder.Services.AddOpenTelemetry()
