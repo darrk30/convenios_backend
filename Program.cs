@@ -167,6 +167,7 @@ builder.Services.AddScoped<IReporteService, ReporteService>();
 
 builder.Services.AddScoped<ITipoConvenioRepository, TipoConvenioRepository>();
 builder.Services.AddScoped<ITipoConvenioService, TipoConvenioService>();
+builder.Services.AddScoped<INotificacionRepository, NotificacionRepository>();
 builder.Services.AddScoped<IUserPrincipalService, UserPrincipalService>();
 
 builder.Services.Configure<CorreoConfiguracion>(

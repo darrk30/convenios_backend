@@ -45,6 +45,7 @@ namespace wsConvenios.Context
         public DbSet<EvaluacionAnualEntity> EvaluacionAnualEntity { get; set; }
         public DbSet<EvaluacionAnualPlanTrabajoEntity> EvaluacionAnualPlanTrabajoEntity { get; set; }
         public DbSet<OficinaProponenteEntity> OficinaProponenteEntity { get; set; }
+        public DbSet<NotificacionEntity> NotificacionEntity { get; set; }
         public DbSet<VwReporteResumenEntity> VwReporteResumenEntity { get; set; }
         public DbSet<VwReporteDetalladoEntity> VwReporteDetalladoEntity { get; set; }
     }
