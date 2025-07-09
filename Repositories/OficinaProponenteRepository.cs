@@ -57,5 +57,14 @@ namespace wsConvenios.Repositorys
                 await UpdateAsync(entidad);
             }
         }
+
+        public async Task DeleteByIdConvenioAsync(int ideConvenio)
+        {
+            var oficinasProponentes = (await GetAllByIdConvenioAsync(ideConvenio)).ToList();
+            oficinasProponentes.ForEach((o) => o.ideEstado = 0);
+
+            _context.OficinaProponenteEntity.UpdateRange(oficinasProponentes);
+            await _context.SaveChangesAsync();
+        }
     }
 }

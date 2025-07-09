@@ -13,14 +13,35 @@ namespace wsConvenios.Services
     public class ConvenioService : IConvenioService
     {
         private readonly IConvenioRepository _convenioRepository;
+        private readonly  IArchivoRepository _archivoRepository;
+        private readonly IContraparteCoordinadorRepository _contraparteCoordinadorRepository;        
+        private readonly IContraparteRepository _contraparteRepository;
+        private readonly IEvaluacionAnualRepository _evaluacionAnualRepository;       
+        private readonly IEvaluacionAnualPlanTrabajoRepository _evaluacionAnualPlanTrabajoRepository;
+        private readonly INotificacionRepository _notificacionRepository;
+        private readonly IOficinaProponenteRepository _oficinaProponenteRepository;
         private readonly IMapper _mapper;
         public ConvenioService(
             IConvenioRepository convenioRepository,
+            IArchivoRepository archivoRepository,
+            IContraparteCoordinadorRepository contraparteCoordinadorRepository,
+            IContraparteRepository contraparteRepository,
+            IEvaluacionAnualRepository evaluacionAnualRepository,
+            IEvaluacionAnualPlanTrabajoRepository evaluacionAnualPlanTrabajoRepository,
+            INotificacionRepository notificacionRepository,
+            IOficinaProponenteRepository oficinaProponenteRepository,
             IMapper mapper
         )
         {
             _mapper = mapper;
             _convenioRepository = convenioRepository;
+            _archivoRepository = archivoRepository;
+            _contraparteCoordinadorRepository = contraparteCoordinadorRepository;
+            _contraparteRepository = contraparteRepository;
+            _evaluacionAnualRepository = evaluacionAnualRepository;
+            _evaluacionAnualPlanTrabajoRepository = evaluacionAnualPlanTrabajoRepository;
+            _notificacionRepository = notificacionRepository;
+            _oficinaProponenteRepository = oficinaProponenteRepository;
         }
 
         public async Task<IEnumerable<ConvenioResponse>> GetAllAsync()
@@ -111,6 +132,13 @@ namespace wsConvenios.Services
 
         public async Task DeleteAsync(int id)
         {
+            await _archivoRepository.DeleteByIdConvenioAsync(id);
+            await _contraparteCoordinadorRepository.DeleteByIdConvenioAsync(id);
+            await _contraparteRepository.DeleteByIdConvenioAsync(id);
+            await _evaluacionAnualPlanTrabajoRepository.DeleteByIdConvenioAsync(id);
+            await _evaluacionAnualRepository.DeleteByIdConvenioAsync(id);
+            await _notificacionRepository.DeleteByIdConvenioAsync(id);
+            await _oficinaProponenteRepository.DeleteByIdConvenioAsync(id);
             await _convenioRepository.DeleteAsync(id);
         }
     }

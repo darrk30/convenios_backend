@@ -12,5 +12,6 @@ namespace wsConvenios.Repositorys
         Task<EvaluacionAnualEntity> AddAsync(EvaluacionAnualEntity entidad);
         Task<EvaluacionAnualEntity> UpdateAsync(EvaluacionAnualEntity entidad);
         Task DeleteAsync(int id);
+        Task DeleteByIdConvenioAsync(int ideConvenio);
     }
 }

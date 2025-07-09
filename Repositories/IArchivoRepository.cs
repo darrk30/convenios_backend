@@ -13,5 +13,6 @@ namespace wsConvenios.Repositorys
         Task<ArchivoEntity> AddAsync(ArchivoEntity entidad);
         Task<ArchivoEntity> UpdateAsync(ArchivoEntity entidad);
         Task DeleteAsync(int id);
+        Task DeleteByIdConvenioAsync(int ideConvenio);
     }
 }

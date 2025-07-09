@@ -12,5 +12,6 @@ namespace wsConvenios.Repositorys
         Task<ContraparteCoordinadorEntity> AddAsync(ContraparteCoordinadorEntity entidad);
         Task<ContraparteCoordinadorEntity> UpdateAsync(ContraparteCoordinadorEntity entidad);
         Task DeleteAsync(int id);
+        Task DeleteByIdConvenioAsync(int ideConvenio);
     }
 }
