@@ -25,6 +25,7 @@ namespace wsConvenios.Entitys
          [Column("numAporteMonetario")]
         public decimal? numAporteMonetario { get; set; }
          [Column("numAporteNoMonetario")]
-        public decimal? numAporteNoMonetario { get; set; }    
+        public decimal? numAporteNoMonetario { get; set; }
+        public virtual ICollection<ContraparteCoordinadorEntity>? coordinadores { get; set; }
     }
 }

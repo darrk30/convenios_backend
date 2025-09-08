@@ -6,6 +6,7 @@ using System.Linq;
 using Google.Protobuf.WellKnownTypes;
 using wsConvenios.Services;
 using System.Security.Claims;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace wsConvenios.Repositorys
 {
@@ -116,49 +117,117 @@ namespace wsConvenios.Repositorys
             //                 .OrderBy(p => p.ideConvenio).ToListAsync();
         }
 
-        private async Task<IEnumerable<int>> GetConveniosIds(ReportingQuery filterData)
+        private async Task<IEnumerable<int>> GetFilteredConveniosIds(ReportingQuery filter)
         {
-            var allConvenios = await _context.ConvenioEntity
-                                    .Include(c => c.contrapartes)
-                                        .ThenInclude(cont=>cont.institucion)
-                                    .Include(c => c.oficinasProponentes)
-                                    .ToListAsync();
+            var keywords = (filter.txtBusquedaGeneral ?? "").ToLower().Trim().Split(" ").Where((k) => k != "");
 
-            var conveniosIds = allConvenios
-                                .Where(c =>
-                                    c.ideEstado == 1 &&
-                                    ((filterData.ideEstadoConvenio == null) ||
-                                    c.ideEstadoConvenio == filterData.ideEstadoConvenio)
-                                    && ((filterData.ideTipoConvenio == null) ||
-                                    (c.ideTipoConvenio.HasValue && filterData.ideTipoConvenio.Contains(c.ideTipoConvenio.Value)))
-                                    && ((filterData.ideAnio == null) ||
-                                    (c.fecInicio.HasValue && filterData.ideAnio.Contains(c.fecInicio.Value.Year)))
+            var conveniosQuery = _context.ConvenioEntity
+                            .Include(c => c.tipoConvenio)
+                            .Include(c => c.estadoConvenio)
+                            .Include(c => c.contrapartes)
+                                .ThenInclude(cont => cont.institucion)
+                                    .ThenInclude(i => i.pais)
+                            .Include(c => c.contrapartes)
+                                .ThenInclude(cont => cont.institucion)
+                                    .ThenInclude(i => i.tipoInstitucion)
+                            .Include(c => c.contrapartes)
+                                .ThenInclude(cont => cont.institucion)
+                                    .ThenInclude(i => i.sectorInstitucion)
+                            .Include(c => c.contrapartes)
+                                .ThenInclude(cont => cont.coordinadores)
+                                    .ThenInclude(coord => coord.tipoCoordinador)
+                            .Include(c => c.oficinasProponentes)
+                                .ThenInclude(o => o.organoEjecutor)
+                            .Include(c => c.oficinasProponentes)
+                                .ThenInclude(o => o.personaTitular)
+                            .Include(c => c.oficinasProponentes)
+                                .ThenInclude(o => o.personaAlterno)
+                            .Include(c => c.evaluacionesAnuales)
+                            .Include(c => c.evaluacionesAnualesPlanTrabajo)
+                            .Where(c =>
+                                c.ideEstado == 1 &&
+                                ((filter.ideEstadoConvenio == null) ||
+                                c.ideEstadoConvenio == filter.ideEstadoConvenio)
+                                && ((filter.ideTipoConvenio == null) ||
+                                (c.ideTipoConvenio.HasValue && filter.ideTipoConvenio.Contains(c.ideTipoConvenio.Value)))
+                                && ((filter.ideAnio == null) ||
+                                (c.fecInicio.HasValue && filter.ideAnio.Contains(c.fecInicio.Value.Year)))
+                            )
+                            .Where(c => (filter.idePais == null) ||
+                                (
+                                (c.contrapartes != null) &&
+                                c.contrapartes.Any((con) => filter.idePais.Contains(con.institucion.idePais ?? 0))
                                 )
-                                .Where(c => (filterData.idePais == null) ||
-                                    (
-                                    (c.contrapartes != null) &&
-                                    c.contrapartes.Any((con) => filterData.idePais.Contains(con.institucion.idePais??0))
-                                    )
-                                )                                
-                                .Where(c => (filterData.ideContraparte == null) ||
-                                    (
-                                    (c.contrapartes != null) &&
-                                    c.contrapartes.Any((con) => filterData.ideContraparte.Contains(con.ideContraparte))
-                                    )
+                            )
+                            .Where(c => (filter.ideContraparte == null) ||
+                                (
+                                (c.contrapartes != null) &&
+                                c.contrapartes.Any((con) => filter.ideContraparte.Contains(con.ideContraparte))
                                 )
-                                .Where(c => (filterData.ideOrganoEjecutor == null) ||
-                                    (
-                                    (c.oficinasProponentes != null) &&
-                                    c.oficinasProponentes.Any((o) => filterData.ideOrganoEjecutor.Contains(o.ideOficinaProponente))
-                                    )
+                            )
+                            .Where(c => (filter.ideOrganoEjecutor == null) ||
+                                (
+                                (c.oficinasProponentes != null) &&
+                                c.oficinasProponentes.Any((o) => filter.ideOrganoEjecutor.Contains(o.ideOficinaProponente))
                                 )
-                                .Select((c) => c.ideConvenio).ToList();
+                            );
+
+            foreach (var k in keywords)
+            {
+                conveniosQuery = conveniosQuery
+                                 .Where(c =>
+                                    c.tipoConvenio.txtTipoConvenio.ToLower().Contains(k) ||
+                                    c.txtConvenio.ToLower().Contains(k) ||
+                                    ((c.txtObjetivoConvenio != null) && c.txtObjetivoConvenio.ToLower().Contains(k)) ||
+                                    ((c.txtObservacion != null) && c.txtObservacion.ToLower().Contains(k)) ||
+                                    ((c.txtObjetivoGeneralPlanTrabajo != null) && c.txtObjetivoGeneralPlanTrabajo.ToLower().Contains(k)) ||
+                                    c.estadoConvenio.txtEstadoConvenio.ToLower().Contains(k) ||
+                                    c.contrapartes.Any(contr =>
+                                        contr.institucion.pais.txtPais.ToLower().Contains(k) ||
+                                        contr.institucion.txtInstitucion.ToLower().Contains(k) ||
+                                        contr.institucion.tipoInstitucion.txtTipoInstitucion.ToLower().Contains(k) ||
+                                        contr.institucion.sectorInstitucion.txtSectorInstitucion.ToLower().Contains(k) ||
+                                        (contr.institucion.numIdentificadorFiscal != null &&
+                                        contr.institucion.numIdentificadorFiscal.ToLower().Contains(k) ||
+                                        contr.coordinadores.Any(coord =>
+                                            coord.tipoCoordinador.txtTipoCoordinador.ToLower().Contains(k) ||
+                                            coord.txtNombres.ToLower().Contains(k) ||
+                                            coord.txtCargo.ToLower().Contains(k) ||
+                                            (coord.txtCorreoElectronico != null && coord.txtCorreoElectronico.ToLower().Contains(k))
+                                            )
+                                        )
+                                    ) ||
+                                    c.oficinasProponentes.Any(o =>
+                                        o.organoEjecutor.txtOficina.ToLower().Contains(k) ||
+                                        o.organoEjecutor.txtCodigoOficina.ToLower().Contains(k) ||
+                                        o.personaTitular.txtNombres.ToLower().Contains(k) ||
+                                        o.personaTitular.txtApellidos.ToLower().Contains(k) ||
+                                        (o.personaTitular.txtEmailItp != null && o.personaTitular.txtEmailItp.ToLower().Contains(k)) ||
+                                        o.personaAlterno.txtNombres.ToLower().Contains(k) ||
+                                        o.personaAlterno.txtApellidos.ToLower().Contains(k) ||
+                                        (o.personaAlterno.txtEmailItp != null && o.personaAlterno.txtEmailItp.ToLower().Contains(k))
+                                    ) ||
+                                    c.evaluacionesAnuales.Any(e =>
+                                        e.txtActividadEjecutada.ToLower().Contains(k) ||
+                                        e.txtActividadProgramada.ToLower().Contains(k) ||
+                                        e.txtProblemaPresentado.ToLower().Contains(k) ||
+                                        e.txtPrincipalLogro.ToLower().Contains(k) ||
+                                        e.txtLeccionAprendida.ToLower().Contains(k) ||
+                                        e.txtActividadEspecifica.ToLower().Contains(k)
+                                    ) ||
+                                    c.evaluacionesAnualesPlanTrabajo.Any(e =>
+                                        e.txtInformacionPlanTrabajo.ToLower().Contains(k)
+                                    )
+                                 );
+            }
+
+            var conveniosIds = await conveniosQuery.Select(c => c.ideConvenio).ToListAsync();
             return conveniosIds;
         }
 
         public async Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync(ReportingQuery filterData)
         {
-            var conveniosIds = await GetConveniosIds(filterData);
+            var conveniosIds = await GetFilteredConveniosIds(filterData);
 
             var convenios = await _context.VwReporteResumenEntity
                         .OrderBy(p => p.ideConvenio)
@@ -170,7 +239,7 @@ namespace wsConvenios.Repositorys
 
         public async Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync(ReportingQuery filterData)
         {
-            var conveniosIds = await GetConveniosIds(filterData);
+            var conveniosIds = await GetFilteredConveniosIds(filterData);
 
             var convenios = await _context.VwReporteDetalladoEntity
                             .OrderBy(p => p.ideConvenio)

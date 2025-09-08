@@ -65,8 +65,9 @@ builder.Services.AddSingleton(mapper);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
    options.UseSqlServer(
     //Environment.GetEnvironmentVariable("DefaultConnectionITPSISCONVENIOS")
-    builder.Configuration.GetConnectionString("DefaultConnectionITPSISCONVENIOS")
-    )
+    builder.Configuration.GetConnectionString("DefaultConnectionITPSISCONVENIOS"), 
+    sqlServerOptions => sqlServerOptions.CommandTimeout(120).UseCompatibilityLevel(120)
+   )
 );
 
 builder.Services.AddOpenTelemetry()

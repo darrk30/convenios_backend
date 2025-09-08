@@ -101,6 +101,7 @@ namespace wsConvenios.Entitys
         public virtual ICollection<ContraparteEntity>? contrapartes { get; set; }
         public virtual ICollection<OficinaProponenteEntity>? oficinasProponentes { get; set; }
         public virtual ICollection<ArchivoEntity>? archivos { get; set; }
-
+        public virtual ICollection<EvaluacionAnualEntity>? evaluacionesAnuales { get; set; }
+        public virtual ICollection<EvaluacionAnualPlanTrabajoEntity>? evaluacionesAnualesPlanTrabajo { get; set; }
     }
 }

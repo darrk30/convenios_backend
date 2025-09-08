@@ -8,5 +8,6 @@
         public List<int>? idePais { get; set; }
         public List<int>? ideContraparte { get; set; }
         public List<int>? ideOrganoEjecutor { get; set; }
+        public string? txtBusquedaGeneral { get; set; }
     }
 }
