@@ -37,7 +37,7 @@ builder.Services
     {
         //options.Authority = "https://sso-dev.itp.gob.pe:8080/realms/itp";
         options.Authority = builder.Configuration["Sso:Url"];  //"https://sso-dev.itp.gob.pe:8080/realms/itp";
-        options.RequireHttpsMetadata = false; // solo si estás en local
+        options.RequireHttpsMetadata = Convert.ToBoolean(builder.Configuration["Sso:RequireHttpsMetadata"]); 
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateAudience = false // ← ESTO PERMITE 'aud' diferente
