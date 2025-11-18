@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 
-namespace wsConvenios.Entitys
+namespace wsConvenios.Entities
 {
     [Table("TMD_NOTIFICACION")]
     public class NotificacionEntity : BaseEntity

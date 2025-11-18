@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using wsConvenios.Services;
 using wsConvenios.Models;
-using wsConvenios.Repositorys;
+using wsConvenios.Repositories;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
@@ -36,21 +36,21 @@ namespace wsConvenios.Controllers
         public async Task<ActionResult<RespuestaResponse>> GetAllAsync()
         {
             RespuestaResponse rpta = new RespuestaResponse();
-            // try
-            // {
-            var entidad = await _convenioService.GetAllAsync();
+            try
+            {
+                var entidad = await _convenioService.GetAllAsync();
 
-            rpta.exitoso = true;
-            rpta.respuesta = 1;
-            rpta.mensaje = "";
-            rpta.datos = entidad;
-            // }
-            // catch
-            // {
-            //     rpta.exitoso = false;
-            //     rpta.respuesta = 2;
-            //     rpta.mensaje = "Error";
-            // }
+                rpta.exitoso = true;
+                rpta.respuesta = 1;
+                rpta.mensaje = "";
+                rpta.datos = entidad;
+            }
+            catch
+            {
+                rpta.exitoso = false;
+                rpta.respuesta = 2;
+                rpta.mensaje = "Error";
+            }
             return rpta;
         }
 
@@ -88,28 +88,46 @@ namespace wsConvenios.Controllers
             RespuestaResponse rpta = new RespuestaResponse();
             try
             {
-                if (entidadRequest.archivo == null || entidadRequest.archivo.Length == 0)
+                // 1. Validación del archivo solo si ideEstadoConvenio != 4
+                if (entidadRequest.ideEstadoConvenio != 4)
                 {
-                    return BadRequest("Debe adjuntar un archivo PDF.");
+                    if (entidadRequest.archivo == null || entidadRequest.archivo.Length == 0)
+                    {
+                        return BadRequest("Debe adjuntar un archivo PDF.");
+                    }
                 }
-                string fileExtension = Path.GetExtension(entidadRequest.archivo.FileName);
 
+                // 2. Generar UUID del convenio
                 entidadRequest.uuid = Guid.NewGuid();
 
-                entidadRequest.txtArchivoBaseLegal = entidadRequest?.archivo?.FileName;
+                // Variable para almacenar el nombre final del archivo
+                string? uuidFileName = null;
 
-                string uuidFileName = $"{entidadRequest.uuid}{fileExtension}";
+                // 3. Si NO es estado 4, se procesa el archivo
+                if (entidadRequest.ideEstadoConvenio != 4)
+                {
+                    string fileExtension = Path.GetExtension(entidadRequest.archivo.FileName);
 
-                entidadRequest.txtArchivoBaseLegalRuta = uuidFileName;
+                    entidadRequest.txtArchivoBaseLegal = entidadRequest.archivo.FileName;
 
+                    uuidFileName = $"{entidadRequest.uuid}{fileExtension}";
+                    entidadRequest.txtArchivoBaseLegalRuta = uuidFileName;
+                }
+                
+                // 4. Guardar en BD
                 var entidad = await _convenioService.AddAsync(entidadRequest);
 
-                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/base_legal", uuidFileName);
-
-                using (var stream = new FileStream(filePath, FileMode.Create))
+                // 5. Guardar el archivo físico si corresponde
+                if (entidadRequest.ideEstadoConvenio != 4 && uuidFileName != null)
                 {
-                    await entidadRequest.archivo.CopyToAsync(stream);
+                    var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/base_legal", uuidFileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await entidadRequest.archivo.CopyToAsync(stream);
+                    }
                 }
+                
 
                 rpta.exitoso = true;
                 rpta.respuesta = 1;

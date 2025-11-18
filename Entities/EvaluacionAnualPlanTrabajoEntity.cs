@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace wsConvenios.Entitys
+namespace wsConvenios.Entities
 {
 	[Table("TMD_EVALUACION_ANUAL_PLAN_TRABAJO")]
 	public class EvaluacionAnualPlanTrabajoEntity : BaseEntity

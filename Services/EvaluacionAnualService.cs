@@ -1,11 +1,11 @@
 
 using AutoMapper;
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 using wsConvenios.Models;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
-using wsConvenios.Repositorys;
+using wsConvenios.Repositories;
 
 
 namespace wsConvenios.Services

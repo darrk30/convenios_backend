@@ -1,6 +1,6 @@
-﻿using wsConvenios.Entitys;
+﻿using wsConvenios.Entities;
 
-namespace wsConvenios.Repositorys
+namespace wsConvenios.Repositories
 {
     public interface INotificacionRepository
     {

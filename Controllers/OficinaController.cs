@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using wsConvenios.Services;
 using wsConvenios.Models;
-using wsConvenios.Repositorys;
+using wsConvenios.Repositories;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
@@ -24,21 +24,21 @@ namespace wsConvenios.Controllers
         public async Task<ActionResult<RespuestaResponse>> GetAllAsync()
         {
             RespuestaResponse rpta = new RespuestaResponse();
-            // try
-            // {
+            try
+            {
                 var entidad = await _oficinaService.GetAllAsync();
 
                 rpta.exitoso = true;
                 rpta.respuesta = 1;
                 rpta.mensaje = "";
                 rpta.datos = entidad;
-            // }
-            // catch
-            // {
-            //     rpta.exitoso = false;
-            //     rpta.respuesta = 2;
-            //     rpta.mensaje = "Error";
-            // }
+            }
+            catch
+            {
+                rpta.exitoso = false;
+                rpta.respuesta = 2;
+                rpta.mensaje = "Error";
+            }
             return rpta;
         }
 

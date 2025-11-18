@@ -1,8 +1,8 @@
 ﻿using wsConvenios.Context;
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace wsConvenios.Repositorys
+namespace wsConvenios.Repositories
 {
     public class NotificacionRepository : INotificacionRepository
     {

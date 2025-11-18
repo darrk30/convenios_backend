@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace wsConvenios.Entitys
+namespace wsConvenios.Entities
 {
     [Table("VW_DATOS_COMUNES_OFICINA")]
     public class OficinaEntity : BaseEntity

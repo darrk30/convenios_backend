@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using wsConvenios.Services;
 using wsConvenios.Models;
-using wsConvenios.Repositorys;
+using wsConvenios.Repositories;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;

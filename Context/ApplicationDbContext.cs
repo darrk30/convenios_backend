@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 
 namespace wsConvenios.Context
 {
@@ -48,5 +48,6 @@ namespace wsConvenios.Context
         public DbSet<NotificacionEntity> NotificacionEntity { get; set; }
         public DbSet<VwReporteResumenEntity> VwReporteResumenEntity { get; set; }
         public DbSet<VwReporteDetalladoEntity> VwReporteDetalladoEntity { get; set; }
+        public DbSet<ExpedienteEntity> ExpedienteEntity { get; set; }
     }
 }

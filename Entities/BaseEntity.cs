@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace wsConvenios.Entitys
+namespace wsConvenios.Entities
 {
     public abstract class BaseEntity
     {

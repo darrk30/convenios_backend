@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace wsConvenios.Entitys
+namespace wsConvenios.Entities
 {
     [Table("TG_SECTOR_INSTITUCION")]
     public class SectorInstitucionEntity : BaseEntity

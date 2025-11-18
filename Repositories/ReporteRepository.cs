@@ -1,9 +1,9 @@
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using wsConvenios.Models;
 
-namespace wsConvenios.Repositorys
+namespace wsConvenios.Repositories
 {
     public class ReporteRepository : IReporteRepository
     {
@@ -16,9 +16,14 @@ namespace wsConvenios.Repositorys
 
         public async Task<DashboardConveniosResponse?> ObtenerDashboardConveniosAsync()
         {
+
             var convenios = await _context.ConvenioEntity
                 .Where(c => c.fecInicio != null && c.ideEstado == 1)
                 .ToListAsync();
+
+            var proyectos = convenios.Where(x => new int?[] { 4 }.Contains(x.ideEstadoConvenio)).ToList();
+
+            convenios = convenios.Where(x => new int?[] { 1, 2, 3 }.Contains(x.ideEstadoConvenio)).ToList();
 
             var anios = convenios
                 .Select(c => c.fecInicio.Value.Year)
@@ -26,8 +31,9 @@ namespace wsConvenios.Repositorys
                 .Distinct()
                 .OrderBy(x => x)
                 .ToList();
-
-            var total = convenios.Count;
+            
+            var totalProyectos = proyectos.Count;
+            var total = convenios.Count + proyectos.Count;
             var totalVigentes = convenios.Count(c =>
                 c.fecInicio <= DateTime.Today && c.fecFinalizacion >= DateTime.Today);
 
@@ -45,6 +51,7 @@ namespace wsConvenios.Repositorys
             {
                 ListaAnios = anios,
                 TotalConvenios = total,
+                TotalProyectos = totalProyectos,
                 TotalVigentes = totalVigentes,
                 ConveniosPorAnio = conveniosPorAnio
             };

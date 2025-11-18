@@ -1,8 +1,8 @@
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 
-namespace wsConvenios.Repositorys
+namespace wsConvenios.Repositories
 {
     public class OficinaRepository : IOficinaRepository
     {

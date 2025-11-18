@@ -3,7 +3,7 @@ using System.Security.Claims;
 using Newtonsoft.Json;
 using wsConvenios.Help;
 using System.Data;
-using wsConvenios.Repositorys;
+using wsConvenios.Repositories;
 
 namespace wsConvenios.Services
 {

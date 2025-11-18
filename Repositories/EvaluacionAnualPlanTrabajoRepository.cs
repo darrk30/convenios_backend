@@ -1,10 +1,10 @@
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using wsConvenios.Services;
 using System.Security.Claims;
 
-namespace wsConvenios.Repositorys
+namespace wsConvenios.Repositories
 {
     public class EvaluacionAnualPlanTrabajoRepository : IEvaluacionAnualPlanTrabajoRepository
     {

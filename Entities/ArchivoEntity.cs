@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
-namespace wsConvenios.Entitys
+namespace wsConvenios.Entities
 {
 	[Table("TMD_ARCHIVO")]
 	public class ArchivoEntity : BaseEntity

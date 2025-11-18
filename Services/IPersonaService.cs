@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 
 //using wsConvenios.Models.Request;
 using wsConvenios.Models;

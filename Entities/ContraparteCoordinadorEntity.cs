@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace wsConvenios.Entitys
+namespace wsConvenios.Entities
 {
   [Table("TMD_CONTRAPARTE_COORDINADOR")]
 	public class ContraparteCoordinadorEntity : BaseEntity

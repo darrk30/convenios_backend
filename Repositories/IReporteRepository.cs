@@ -1,8 +1,8 @@
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 using wsConvenios.Models;
 
 
-namespace wsConvenios.Repositorys
+namespace wsConvenios.Repositories
 {
     public interface IReporteRepository
     {

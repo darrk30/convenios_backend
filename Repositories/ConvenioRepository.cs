@@ -1,4 +1,4 @@
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using wsConvenios.Models;
@@ -8,7 +8,7 @@ using wsConvenios.Services;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
-namespace wsConvenios.Repositorys
+namespace wsConvenios.Repositories
 {
     public class ConvenioRepository : IConvenioRepository
     {

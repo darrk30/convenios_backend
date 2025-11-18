@@ -9,7 +9,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using wsConvenios.AuthMiddleware;
 using wsConvenios.Context;
-using wsConvenios.Repositorys;
+using wsConvenios.Repositories;
 using wsConvenios.Services;
 using wsConvenios.Models.DTOs;
 
@@ -166,6 +166,9 @@ builder.Services.AddScoped<IOficinaProponenteService, OficinaProponenteService>(
 builder.Services.AddScoped<IReporteRepository, ReporteRepository>();
 builder.Services.AddScoped<IReporteService, ReporteService>();
 
+builder.Services.AddScoped<IExpedienteRepository, ExpedienteRepository>();
+builder.Services.AddScoped<IExpedienteService, ExpedienteService>();
+
 builder.Services.AddScoped<ITipoConvenioRepository, TipoConvenioRepository>();
 builder.Services.AddScoped<ITipoConvenioService, TipoConvenioService>();
 builder.Services.AddScoped<INotificacionRepository, NotificacionRepository>();
@@ -259,8 +262,8 @@ var app = builder.Build();
 //}
 
 app.UseHttpsRedirection();
-app.UseCors(myAngularPolicy);
 app.UseRouting();
+app.UseCors(myAngularPolicy);
 app.UseAuthentication(); 
 app.UseAuthorization();
 app.UseSession();

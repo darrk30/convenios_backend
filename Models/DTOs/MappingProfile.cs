@@ -1,6 +1,6 @@
 using AutoMapper;
 using wsConvenios.Models;
-using wsConvenios.Entitys;
+using wsConvenios.Entities;
 namespace wsConvenios.Models.DTOs
 {
     public class MappingProfile : Profile
@@ -90,6 +90,10 @@ namespace wsConvenios.Models.DTOs
             CreateMap<OficinaProponenteRequest, OficinaProponenteEntity>();
             CreateMap<OficinaProponenteEntity, OficinaProponenteResponse>();
             CreateMap<OficinaProponenteResponse, OficinaProponenteEntity>();
+
+            CreateMap<ExpedienteRequest, ExpedienteEntity>();
+            CreateMap<ExpedienteEntity, ExpedienteResponse>();
+            CreateMap<ExpedienteResponse, ExpedienteEntity>();
         }
     }
 }
