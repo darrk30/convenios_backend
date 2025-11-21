@@ -22,6 +22,7 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Logs;
 using wsConvenios.Models;
 using Microsoft.AspNetCore.Authentication;
+using wsConvenios.Help.Keycloak;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -173,6 +174,9 @@ builder.Services.AddScoped<ITipoConvenioRepository, TipoConvenioRepository>();
 builder.Services.AddScoped<ITipoConvenioService, TipoConvenioService>();
 builder.Services.AddScoped<INotificacionRepository, NotificacionRepository>();
 builder.Services.AddScoped<IUserPrincipalService, UserPrincipalService>();
+
+builder.Services.AddSingleton<IKeycloakTokenProvider, KeycloakTokenProvider>();
+builder.Services.AddScoped<IKeycloakUserRepository, KeycloakUserRepository>();
 
 builder.Services.Configure<CorreoConfiguracion>(
     builder.Configuration.GetSection("EmailSettings"));

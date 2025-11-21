@@ -66,5 +66,10 @@ namespace wsConvenios.Repositories
             _context.OficinaProponenteEntity.UpdateRange(oficinasProponentes);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<IEnumerable<OficinaProponenteEntity>> GetByCoordinadorIdAsync(int ideCoordinador)
+        {
+            return await _context.OficinaProponenteEntity.Where(x => x.ideEstado == 1 && (x.ideCoordinadorTitular == ideCoordinador || x.ideCoordinadorAlterno == ideCoordinador)).OrderBy(p => p.ideOficinaProponente).ToListAsync();
+        }
     }
 }

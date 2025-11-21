@@ -13,5 +13,6 @@ namespace wsConvenios.Repositories
         Task<OficinaProponenteEntity> UpdateAsync(OficinaProponenteEntity entidad);
         Task DeleteAsync(int id);
         Task DeleteByIdConvenioAsync(int ideConvenio);
+        Task<IEnumerable<OficinaProponenteEntity>> GetByCoordinadorIdAsync(int ideCoordinador);
     }
 }
