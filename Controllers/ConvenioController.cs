@@ -17,6 +17,8 @@ using MigraDoc.Rendering;
 using PdfSharp.Pdf;
 using System.IO;
 using Microsoft.AspNetCore.Authorization;
+using System.Globalization;
+using System.ComponentModel;
 
 namespace wsConvenios.Controllers
 {
@@ -687,6 +689,201 @@ namespace wsConvenios.Controllers
             }
         }
 
+        [HttpGet("export-en-gestion-to-excel-resumen")]
+        public async Task<ActionResult> ExportEnGestionToExcelResumen([FromQuery] ReportingQuery filterData)
+        {
+            filterData.ideEstadoConvenio = 4; // Solo obtengo los convenios que tiene estado en gestion
 
+            // Obtener datos filtrados de la entidad
+            var datos = await _convenioService.GetAllEnGestionToResumenAsync(filterData);
+
+            if (datos == null || datos.Count() == 0)
+            {
+                return NotFound("No se encontraron registros para los filtros proporcionados.");
+            }
+
+            ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+
+            // Crear el archivo Excel
+            using (var package = new ExcelPackage())
+            {
+                var worksheet = package.Workbook.Worksheets.Add("Seguimiento");
+
+                // Leer imágenes desde archivos (debes tener la ruta local o como recursos)
+                var imageLeftPath = Path.Combine("wwwroot", "img", "logo-produce.png"); //Image.FromFile("wwwroot/img/minprod.png");  // ejemplo
+                var imageRightPath = Path.Combine("wwwroot", "img", "login-itp.png");
+
+                // Insertar imagen izquierda
+                using (var imageLeft = System.Drawing.Image.FromFile(imageLeftPath))
+                {
+                    var pictureLeft = worksheet.Drawings.AddPicture("LogoLeft", imageLeftPath);
+                    pictureLeft.SetPosition(0, 0, 1, 3); // Fila 1, Columna B (índice base 0)
+                    pictureLeft.SetSize(50);
+                }
+
+
+                // Insertar imagen derecha
+                using (var imageRight = System.Drawing.Image.FromFile(imageRightPath))
+                {
+                    var pictureRight = worksheet.Drawings.AddPicture("LogoRight", imageRightPath);
+                    pictureRight.SetPosition(0, 0, 9, 0); // Fila 1, Columna B (índice base 0)
+                    pictureRight.SetSize(20);
+                }
+
+
+                worksheet.Cells["A3:D3"].Merge = true;
+                worksheet.Cells["A3"].Value = "DATOS DEL CONVENIO";
+                worksheet.Row(1).Height = 26.5;
+                worksheet.Row(2).Height = 9.25;
+
+                worksheet.Cells["E3:J3"].Merge = true;
+                worksheet.Cells["E3"].Value = "INICIO DE SOLICITUD";
+
+                worksheet.Cells["K3:O3"].Merge = true;
+                worksheet.Cells["K3"].Value = "UBICACIÓN ACTUAL";
+
+                // Encabezado de la tabla
+                worksheet.Cells["A4"].Value = $"TIPO DE CONVENIO\r\n(DESPLEGABLE MARCO, ESPECÍFICO, COLABORACIÓN Y EQUIVALENTE)\r\n";
+                worksheet.Cells["B4"].Value = $"CONTRAPARTE";
+                worksheet.Cells["C4"].Value = $"CONVENIO";
+                worksheet.Cells["D4"].Value = "OBJETO";
+                worksheet.Cells["E4"].Value = "N° EXPEDIENTE";
+                worksheet.Cells["F4"].Value = "TIPO DE DOCUMENTO";
+                worksheet.Cells["G4"].Value = "N° DOCUMENTO INICIAL DE SOLICITUD DE CONVENIO";
+                worksheet.Cells["H4"].Value = "FECHA DE INGRESO DE SOLICITUD";
+                worksheet.Cells["I4"].Value = "TIEMPO TRANSCURRIDO (DÍAS desde ingreso de solicitud)";//Agregado por Alejandro
+                worksheet.Cells["J4"].Value = "ÓRGANO PROPONENTE";
+                worksheet.Cells["K4"].Value = "ÁREA DONDE SE ENCUENTRA";
+                worksheet.Cells["L4"].Value = "TIPO DE DOCUMENTO";
+                worksheet.Cells["M4"].Value = "N° DOCUMENTO DE RECEPCIÓN";
+                worksheet.Cells["N4"].Value = "FECHA DE RECEPCIÓN";
+                worksheet.Cells["O4"].Value = "TIEMPO TRANSCURRIDO (DÍAS desde que se lo remitieron)";
+
+
+
+                // Aplicar formato a los encabezados
+                using (var range = worksheet.Cells["A3:O4"])
+                {
+                    range.Style.Font.Name = "Segoe UI";
+                    range.Style.Font.Size = 11; // opcional
+                    range.Style.Font.Bold = true;
+                    range.Style.Font.Color.SetColor(ColorTranslator.FromHtml("#666666"));
+
+                    range.Style.WrapText = true;
+                    range.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
+                    range.Style.Fill.BackgroundColor.SetColor(System.Drawing.ColorTranslator.FromHtml("#E0F7FA"));
+                    range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+
+
+                    // Aplicar bordes
+                    range.Style.Border.Top.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
+                    range.Style.Border.Bottom.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
+                    range.Style.Border.Left.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
+                    range.Style.Border.Right.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
+                }
+
+                // 👉 Establecer altura de fila cabecera
+                worksheet.Row(3).Height = 33;
+
+                // ✅ 3. Establecer ancho fijo por columna
+                worksheet.Column(1).Width = 16.29;  // Tipo de Convenio
+                worksheet.Column(2).Width = 18.29;  // Contraparte
+                worksheet.Column(3).Width = 24.71;  // Convenio
+                worksheet.Column(4).Width = 69.29;  // Objeto
+                worksheet.Column(5).Width = 17.71;  // N Expediente
+                worksheet.Column(6).Width = 21;  // Tipo de Documento
+                worksheet.Column(7).Width = 21;  // N documento Inicial
+                worksheet.Column(8).Width = 21; // Fecha Ingreso Solicitud
+                worksheet.Column(9).Width = 14.43; // Tiempo transcurrido desde inicio
+                worksheet.Column(10).Width = 21; // Organo Proponente
+                worksheet.Column(11).Width = 18.43; // Area donde se encuentra
+                worksheet.Column(12).Width = 21;  // Tipo de Documento
+                worksheet.Column(13).Width = 23.14; // N documento recepcion
+                worksheet.Column(14).Width = 14.43; // Fecha de recepcion actual
+                worksheet.Column(15).Width = 14.43; // Tiempo transcurido actual
+
+
+                var datosAgrupados = datos
+                    .GroupBy(x => x.ideConvenio)
+                    .Select(g => new
+                    {
+                        ideConvenio = g.Key,
+                        txtTipoConvenio = g.First().txtTipoConvenio,
+                        txtInstitucion = string.Join("; ", g.Select(x => x.txtInstitucion).Distinct()),
+                        txtConvenio = g.First().txtConvenio,
+                        txtObjetivoConvenio = g.First().txtObjetivoConvenio,
+                        txtExpediente = string.Join("; ", g.Select(x => x.txtExpediente).Distinct()),
+                        txtTipoDocumentoInicial = g.OrderBy(x => x.fecEmisionDatetime).Select(x => x.txtTipoDocumento).First(),
+                        txtNumeroDocumentoInicial = g.OrderBy(x => x.fecEmisionDatetime).Select(x => x.txtNumeroDocumento).First(),
+                        txtFechaEmisionDocumentoInicial = g.OrderBy(x => x.fecEmisionDatetime).Select(x => x.fecEmision).First(),
+                        txtAreaActual = g.OrderByDescending(x => x.fecEmisionDatetime).Select(x => x.txtDependencia).First(),
+                        txtTipoDocumentoActual = g.OrderByDescending(x => x.fecEmisionDatetime).Select(x => x.txtTipoDocumento).First(),
+                        txtNumeroDocumentoActual = g.OrderByDescending(x => x.fecEmisionDatetime).Select(x => x.txtNumeroDocumento).First(),
+                        txtFechaEmisionDocumentoActual = g.OrderByDescending(x => x.fecEmisionDatetime).Select(x => x.fecEmision).First(),
+                        txtOrganoProponente = string.Join("; ", g.Select(x => x.txtOrganoProponente).Distinct())
+                    })
+                    .ToList();
+
+                // Llenar los datos
+                int row = 5;
+                foreach (var item in datosAgrupados)
+                {
+                    worksheet.Cells[row, 1].Value = item.txtTipoConvenio ?? "";
+                    worksheet.Cells[row, 2].Value = item.txtInstitucion ?? "";
+                    worksheet.Cells[row, 3].Value = item.txtConvenio ?? "";
+                    worksheet.Cells[row, 4].Value = item.txtObjetivoConvenio ?? "";
+                    worksheet.Cells[row, 5].Value = item.txtExpediente ?? "";
+                    worksheet.Cells[row, 6].Value = item.txtTipoDocumentoInicial ?? "";
+                    worksheet.Cells[row, 7].Value = item.txtNumeroDocumentoInicial ?? "";
+                    worksheet.Cells[row, 8].Value = item.txtFechaEmisionDocumentoInicial ?? "";
+
+                    if (DateTime.TryParseExact(item.txtFechaEmisionDocumentoInicial, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fechaDocInicial))
+                    {
+                        worksheet.Cells[row, 9].Value = Convert.ToInt32((DateTime.Now - fechaDocInicial).TotalDays);
+                    }
+                    
+                    worksheet.Cells[row, 10].Value = item.txtOrganoProponente ?? "";
+                    worksheet.Cells[row, 11].Value = item.txtAreaActual ?? "";
+                    worksheet.Cells[row, 12].Value = item.txtTipoDocumentoActual ?? "";
+                    worksheet.Cells[row, 13].Value = item.txtNumeroDocumentoActual ?? "";
+                    worksheet.Cells[row, 14].Value = item.txtFechaEmisionDocumentoActual ?? "";
+
+                    if (DateTime.TryParseExact(item.txtFechaEmisionDocumentoActual, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fechaDocActual))
+                    {
+                        worksheet.Cells[row, 15].Value = Convert.ToInt32((DateTime.Now - fechaDocActual).TotalDays);
+                    }
+
+                    using (var range = worksheet.Cells[$"A{row}:O{row}"])
+                    {
+                        range.Style.Font.Name = "Segoe UI";
+                        range.Style.Font.Size = 10; // opcional
+
+                        range.Style.WrapText = true;
+                        range.Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                        range.Style.Border.Left.Style = ExcelBorderStyle.Thin;
+                        range.Style.Border.Right.Style = ExcelBorderStyle.Thin;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    }
+
+
+                    row++;
+                }
+
+
+                //worksheet.Cells[$"A4:J{row - 1}"].AutoFitColumns();
+                // Ajustar el tamaño de las columnas automáticamente
+                //worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+
+                // Retornar el archivo Excel
+                var stream = new MemoryStream();
+                package.SaveAs(stream);
+                stream.Position = 0;
+
+                string excelName = $"CONVENIO_RESUMEN_EN_GESTION.xlsx";
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", excelName);
+            }
+        }
     }
 }

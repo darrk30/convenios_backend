@@ -9,6 +9,7 @@ namespace wsConvenios.Services
     {
         Task<IEnumerable<ConvenioResponse>> GetAllAsync();
         Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync(ReportingQuery filterData);
+        Task<IEnumerable<ReporteResumenEnGestionResponse>> GetAllEnGestionToResumenAsync(ReportingQuery filterData);
         Task<IEnumerable<ReporteDetalladoResponse>> GetAllExportToDetalladoAsync(ReportingQuery filterData);
         Task<ConvenioResponse> GetByUuidAsync(Guid uuid);
         Task<ConvenioResponse> GetByIdAsync(int id);

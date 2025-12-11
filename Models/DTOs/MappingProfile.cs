@@ -77,6 +77,8 @@ namespace wsConvenios.Models.DTOs
 
             CreateMap<ReporteResumenRequest, VwReporteResumenEntity>();
             CreateMap<VwReporteResumenEntity, ReporteResumenResponse>();
+            
+            CreateMap<VwReporteResumenEnGestionEntity, ReporteResumenEnGestionResponse>();
 
             CreateMap<ReporteDetalladoRequest, VwReporteDetalladoEntity>();
             CreateMap<VwReporteDetalladoEntity, ReporteDetalladoResponse>();

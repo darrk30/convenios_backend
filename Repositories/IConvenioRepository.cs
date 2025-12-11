@@ -8,6 +8,7 @@ namespace wsConvenios.Repositories
     {
         IQueryable<ConvenioEntity> AsQueryable();
         Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync(ReportingQuery filterData);
+        Task<IEnumerable<VwReporteResumenEnGestionEntity>> GetAllEnGestionToResumenAsync(ReportingQuery filterData);
         Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync(ReportingQuery filterData);
         Task<IEnumerable<ConvenioEntity>> GetAllAsync();
         Task<ConvenioEntity> GetByUuidAsync(Guid uuid);

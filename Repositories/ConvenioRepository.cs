@@ -238,6 +238,18 @@ namespace wsConvenios.Repositories
             return conveniosIds;
         }
 
+        public async Task<IEnumerable<VwReporteResumenEnGestionEntity>> GetAllEnGestionToResumenAsync(ReportingQuery filterData)
+        {
+            var conveniosIds = await GetFilteredConveniosIds(filterData);
+
+            var convenios = await _context.VwReporteResumenEnGestionEntity
+                        .OrderBy(p => p.ideConvenio)
+                        .ToListAsync();
+
+            return convenios.Where(r => conveniosIds != null && conveniosIds.Contains(r.ideConvenio.Value));
+
+        }
+
         public async Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync(ReportingQuery filterData)
         {
             var conveniosIds = await GetFilteredConveniosIds(filterData);
