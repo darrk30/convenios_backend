@@ -7,7 +7,8 @@ namespace wsConvenios.Models
         public string? txtExpediente { get; set; } 
         public string? txtTipoDocumento { get; set; }
         public string? txtNumeroDocumento { get; set; } 
-        public DateTime? fecEmision { get; set; } 
+        public DateTime? fecEmision { get; set; }
         public string? txtAsunto { get; set; }
+        public string? txtDependencia { get; set; }
 	}
 } 

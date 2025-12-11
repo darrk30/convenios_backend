@@ -65,10 +65,11 @@ namespace wsConvenios.Services
             entidad.txtNumeroDocumento = entidadRequest.txtNumeroDocumento;
             entidad.fecEmision = entidadRequest.fecEmision;
             entidad.txtAsunto = entidadRequest.txtAsunto;
+            entidad.txtDependencia = entidadRequest.txtDependencia;
             // entidad.ideInstitucion = entidadRequest.ideInstitucion;
             // entidad.numAporteMonetario = entidadRequest.numAporteMonetario;
             // entidad.numAporteNoMonetario = entidadRequest.numAporteNoMonetario;
-              
+
             await _expedienteRepository.UpdateAsync(entidad);
 
             return _mapper.Map<ExpedienteResponse>(entidad);

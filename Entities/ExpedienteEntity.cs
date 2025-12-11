@@ -24,5 +24,7 @@ namespace wsConvenios.Entities
         public DateTime? fecEmision { get; set; } 
         [Column("txtAsunto")]
         public string? txtAsunto { get; set; }
+        [Column("txtDependencia")]
+        public string? txtDependencia { get; set; }
     }
 }
