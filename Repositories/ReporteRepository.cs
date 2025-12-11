@@ -2,6 +2,7 @@ using wsConvenios.Entities;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using wsConvenios.Models;
+using wsConvenios.Help;
 
 namespace wsConvenios.Repositories
 {
@@ -21,9 +22,12 @@ namespace wsConvenios.Repositories
                 .Where(c => c.fecInicio != null && c.ideEstado == 1)
                 .ToListAsync();
 
-            var proyectos = convenios.Where(x => new int?[] { 4 }.Contains(x.ideEstadoConvenio)).ToList();
+            var conveniosYProyectos = await _context.ConvenioEntity
+                .Where(c => c.ideEstado == 1)
+                .ToListAsync();
+            var proyectos = conveniosYProyectos.Where(x => new int?[] { EstadosConvenios.ENGESTION }.Contains(x.ideEstadoConvenio)).ToList();
 
-            convenios = convenios.Where(x => new int?[] { 1, 2, 3 }.Contains(x.ideEstadoConvenio)).ToList();
+            convenios = convenios.Where(x => new int?[] { EstadosConvenios.FINALIZADO, EstadosConvenios.NOESPECIFICA, EstadosConvenios.VIGENTE }.Contains(x.ideEstadoConvenio)).ToList();
 
             var anios = convenios
                 .Select(c => c.fecInicio.Value.Year)
