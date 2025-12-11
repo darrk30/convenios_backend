@@ -8,6 +8,7 @@ namespace wsConvenios.Services
     public interface IExpedienteService
     {
         Task<IEnumerable<ExpedienteResponse>> GetAllExpedienteByIdConvenioAsync(int ideConvenio);
+        Task<DatosGeneralesExpedienteResponse?> GetDatosGeneralesByIdConvenioAsync(int ideConvenio);
         Task<IEnumerable<ExpedienteResponse>> GetAllAsync();
         Task<ExpedienteResponse> GetByIdAsync(int id);
         Task<ExpedienteResponse> AddAsync(ExpedienteRequest entidadRequest);

@@ -91,6 +91,28 @@ namespace wsConvenios.Controllers
             return rpta;
         }
 
+        [HttpGet("get-datos-generales-by-convenio/{ideConvenio}")]
+        public async Task<ActionResult<RespuestaResponse>> GetDatosGeneralesByIdConvenioAsync(int ideConvenio)
+        {
+            RespuestaResponse rpta = new RespuestaResponse();
+            // try
+            // {
+            var entidad = await _expedienteService.GetDatosGeneralesByIdConvenioAsync(ideConvenio);
+
+            rpta.exitoso = true;
+            rpta.respuesta = 1;
+            rpta.mensaje = "";
+            rpta.dato = entidad;
+            // }
+            // catch
+            // {
+            //     rpta.exitoso = false;
+            //     rpta.respuesta = 2;
+            //     rpta.mensaje = "Error";
+            // }
+            return rpta;
+        }
+
         [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR")]
         [HttpPost]
         public async Task<ActionResult<RespuestaResponse>> AddAsync(ExpedienteRequest entidadRequest)

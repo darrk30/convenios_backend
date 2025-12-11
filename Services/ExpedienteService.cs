@@ -45,6 +45,52 @@ namespace wsConvenios.Services
 
         }
 
+        public async Task<DatosGeneralesExpedienteResponse?> GetDatosGeneralesByIdConvenioAsync(int ideConvenio)
+        {
+            var expedientes = await _expedienteRepository.GetAllExpedienteByIdConvenioAsync(ideConvenio);
+            expedientes = expedientes.OrderBy(e => e.fecEmision);
+
+            if (!expedientes.Any())
+            {
+                return new DatosGeneralesExpedienteResponse
+                {
+                    nroExpedienteInicial = "",
+                    tipoDocumentoInicial = "",
+                    nroDocumentoInicial = "",
+                    areaInicial = "",
+                    fechaEmisionInicial = "",
+                    tiempoTranscurridoInicial = 0,
+                    nroExpedienteActual = "",
+                    tipoDocumentoActual = "",
+                    nroDocumentoActual = "",
+                    areaActual = "",
+                    fechaEmisionActual = "",
+                    tiempoTranscurridoActual = 0,
+                };
+            }
+
+            ExpedienteEntity firstExpediente = expedientes.First();
+            ExpedienteEntity lastExpediente = expedientes.Last();
+
+            var datosGenerales = new DatosGeneralesExpedienteResponse
+            {
+                nroExpedienteInicial = firstExpediente.txtExpediente ?? "",
+                tipoDocumentoInicial = firstExpediente.txtTipoDocumento ?? "",
+                nroDocumentoInicial = firstExpediente.txtNumeroDocumento ?? "",
+                areaInicial = firstExpediente.txtDependencia ?? "",
+                fechaEmisionInicial = firstExpediente.fecEmision?.ToString("dd/MM/yyyy") ?? "",
+                tiempoTranscurridoInicial = Convert.ToInt32((DateTime.Now - firstExpediente.fecEmision)?.TotalDays),
+                nroExpedienteActual = lastExpediente.txtExpediente ?? "",
+                tipoDocumentoActual = lastExpediente.txtTipoDocumento ?? "",
+                nroDocumentoActual = lastExpediente.txtNumeroDocumento ?? "",
+                areaActual = lastExpediente.txtDependencia ?? "",
+                fechaEmisionActual = lastExpediente.fecEmision?.ToString("dd/MM/yyyy") ?? "",
+                tiempoTranscurridoActual = Convert.ToInt32((DateTime.Now - lastExpediente.fecEmision)?.TotalDays),
+            };
+
+            return datosGenerales;
+        }
+
         public async Task<ExpedienteResponse> AddAsync(ExpedienteRequest entidadRequest)
         {
             var entidad = _mapper.Map<ExpedienteEntity>(entidadRequest);
