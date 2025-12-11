@@ -38,6 +38,8 @@ namespace wsConvenios.Models
         public virtual ICollection<ContraparteResponse>? contrapartes { get; set; }
         public virtual ICollection<OficinaProponenteResponse>? oficinasProponentes { get; set; }
         public virtual ICollection<ArchivoResponse>? archivos { get; set; }
+
+        public string diasTranscurridos { get; set; }
     }
 
 }

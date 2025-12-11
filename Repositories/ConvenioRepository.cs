@@ -7,6 +7,7 @@ using Google.Protobuf.WellKnownTypes;
 using wsConvenios.Services;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using wsConvenios.Help;
 
 namespace wsConvenios.Repositories
 {
@@ -49,7 +50,8 @@ namespace wsConvenios.Repositories
                                     .ThenInclude(o => o.personaTitular)
                                .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1))
                                     .ThenInclude(o => o.personaAlterno)
-                                .OrderBy(p => p.ideConvenio)
+                                .Include(x => x.expedientes.Where(e => e.ideEstado == 1))
+                                .OrderByDescending(p => p.fecInicio).ThenBy(p => p.txtConvenio)
                                 .ToListAsync();
 
             var user = _userPrincipalService.GetCurrentUser();
@@ -65,13 +67,24 @@ namespace wsConvenios.Repositories
                                                     )
                                       ).ToList();
             }
-
+            
             // Ordenar archivos en memoria
             foreach (var convenio in convenios)
             {
                 convenio.archivos = convenio.archivos
-                    .OrderByDescending(a => a.ideArchivo)
-                    .ToList();
+                .OrderByDescending(a => a.ideArchivo)
+                .ToList();
+
+                var fecEmision = convenio.expedientes.OrderBy(e => e.fecEmision).Select(e => e.fecEmision).FirstOrDefault();
+                
+                if ((fecEmision is null) || (convenio.ideEstadoConvenio != EstadosConvenios.ENGESTION))
+                {
+                    convenio.diasTranscurridos = "NO APLICA";
+                }
+                else
+                {
+                    convenio.diasTranscurridos = Convert.ToInt32((DateTime.Now - fecEmision)?.TotalDays).ToString();
+                }
             }
 
             return convenios;

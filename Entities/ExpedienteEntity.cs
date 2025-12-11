@@ -12,6 +12,8 @@ namespace wsConvenios.Entities
         public int ideExpediente { get; set; }
         [Column("ideConvenio")]
         public int ideConvenio { get; set; }
+        [ForeignKey("ideConvenio")]
+        public virtual ConvenioEntity? convenio { get; set; }
         [Column("txtExpediente")]
         public string? txtExpediente { get; set; } 
         [Column("txtTipoDocumento")]

@@ -1,6 +1,7 @@
 using wsConvenios.Entities;
 using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
+using wsConvenios.Models;
 
 namespace wsConvenios.Repositories
 {
@@ -20,7 +21,7 @@ namespace wsConvenios.Repositories
 
         public async Task<IEnumerable<ExpedienteEntity>> GetAllExpedienteByIdConvenioAsync(int ideConvenio)
         {
-            return await _context.ExpedienteEntity.Where(x => x.ideConvenio == ideConvenio && x.ideEstado == 1).OrderBy(p => p.ideExpediente).ToListAsync();
+            return await _context.ExpedienteEntity.Where(x => x.ideConvenio == ideConvenio && x.ideEstado == 1).OrderByDescending(p => p.fecEmision).ThenBy(p => p.txtNumeroDocumento).ToListAsync();
         }
         public async Task<IEnumerable<ExpedienteEntity>> GetAllAsync()
         {

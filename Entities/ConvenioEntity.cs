@@ -103,5 +103,9 @@ namespace wsConvenios.Entities
         public virtual ICollection<ArchivoEntity>? archivos { get; set; }
         public virtual ICollection<EvaluacionAnualEntity>? evaluacionesAnuales { get; set; }
         public virtual ICollection<EvaluacionAnualPlanTrabajoEntity>? evaluacionesAnualesPlanTrabajo { get; set; }
+
+        [NotMapped]
+        public virtual string diasTranscurridos { get; set; }
+        public virtual ICollection<ExpedienteEntity>? expedientes { get; set; }
     }
 }
