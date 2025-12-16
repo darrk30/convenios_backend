@@ -1,10 +1,11 @@
 
 using AutoMapper;
-using wsConvenios.Entities;
-using wsConvenios.Models;
-using wsConvenios.Context;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
+using wsConvenios.Context;
+using wsConvenios.Entities;
+using wsConvenios.Models;
 using wsConvenios.Repositories;
 
 
@@ -51,7 +52,16 @@ namespace wsConvenios.Services
             return _mapper.Map<List<ConvenioResponse>>(lista);
         }
 
-        public async Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync(ReportingQuery filterData)
+        public async Task<IEnumerable<ConvenioResponse>> GetAllFilterAsync(int ideEstadoConvenio)
+        {
+            var lista = await _convenioRepository.GetAllAsync();
+
+            var filtrado = lista.Where(x => x.ideEstadoConvenio == ideEstadoConvenio);
+
+            return _mapper.Map<List<ConvenioResponse>>(filtrado);
+        }
+
+       public async Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync(ReportingQuery filterData)
         {
             var lista = await _convenioRepository.GetAllExportToResumenAsync(filterData);
 

@@ -8,6 +8,9 @@ namespace wsConvenios.Services
     public interface IEvaluacionAnualService
     {
         Task<IEnumerable<EvaluacionAnualResponse>> GetAllByIdConvenioAsync(int ideConvenio);
+        Task<IEnumerable<EvaluacionAnualResponse>> GetAllByTipoEvaluacionAsync(int tipoEvaluacion);
+        Task<IEnumerable<SeguimientoMensualResponse>> GetAllEvaluacionMensualAsync(string anio);
+        Task<IEnumerable<SeguimientoMensualResponse>> GetAllEvaluacionMensualFilteredAsync(string? anio, int? ideConvenio, int? ideOficinaProponente, int? ideContraparte);
         Task<IEnumerable<EvaluacionAnualResponse>> GetAllAsync();
         Task<EvaluacionAnualResponse> GetByIdAsync(int id);
         Task<EvaluacionAnualResponse> AddAsync(EvaluacionAnualRequest entidadRequest);

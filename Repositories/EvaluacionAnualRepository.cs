@@ -3,6 +3,7 @@ using wsConvenios.Context;
 using Microsoft.EntityFrameworkCore;
 using wsConvenios.Services;
 using System.Security.Claims;
+using wsConvenios.Models;
 
 namespace wsConvenios.Repositories
 {
@@ -17,6 +18,8 @@ namespace wsConvenios.Repositories
             _userPrincipalService = userPrincipalService;
         }
 
+       
+
         public IQueryable<EvaluacionAnualEntity> AsQueryable()
         {
             return _context.EvaluacionAnualEntity.AsQueryable(); // Retorna la consulta sin ejecutarla
@@ -30,7 +33,7 @@ namespace wsConvenios.Repositories
         public async Task<IEnumerable<EvaluacionAnualEntity>> GetAllAsync()
         {
             var evaluaciones = await _context.EvaluacionAnualEntity
-                                     .Where(x => x.ideEstado == 1)
+                                     .Where(x => x.ideEstado == 1 )
                                      .Include(x => x.convenio)
                                         .ThenInclude(c => c.oficinasProponentes)
                                      .OrderBy(p => p.ideEvaluacionAnual)
@@ -52,6 +55,121 @@ namespace wsConvenios.Repositories
             }
             return evaluaciones;
         }
+
+        public async Task<IEnumerable<EvaluacionAnualEntity>> GetAllByTipoEvaluacionAsync(int tipoEvaluacion = 1)
+        {
+            //tipoEvaluacion: 1: Anual, 2: Mensual
+            var evaluaciones = await _context.EvaluacionAnualEntity
+                                     .Where(x => x.ideEstado == 1 && x.bitMensual == (tipoEvaluacion == 2 ? true : false) )
+                                     .Include(x => x.convenio)
+                                        .ThenInclude(c => c.oficinasProponentes)
+                                     .OrderBy(p => p.ideEvaluacionAnual)
+                                     .ToListAsync();
+
+            var user = _userPrincipalService.GetCurrentUser();
+            if (user.IsInRole("CONVENIOS_ROL_COORDINADOR") && !user.IsInRole("CONVENIOS_ROL_SUPERVISOR") && !user.IsInRole("CONVENIOS_ROL_ADMINISTRADOR"))
+            {
+                Int32.TryParse(user.FindFirstValue("personaId"), out int personaId);
+
+                evaluaciones = evaluaciones.Where((e) => (e.convenio is not null) &&
+                                                    (e.convenio.oficinasProponentes is not null) &&
+                                                    e.convenio.oficinasProponentes
+                                                    .AsEnumerable()
+                                                    .Any((o) => (o.ideCoordinadorTitular == personaId)
+                                                    || (o.ideCoordinadorAlterno == personaId)
+                                                    )
+                                            ).ToList();
+            }
+            return evaluaciones;
+        }
+
+        public async Task<IEnumerable<EvaluacionAnualEntity>> GetAllEvaluacionMensualAsync(string anio)
+        {
+            var user = _userPrincipalService.GetCurrentUser();
+            Int32.TryParse(user.FindFirstValue("personaId"), out int personaId);
+
+            var query = _context.EvaluacionAnualEntity
+                .Where(x =>
+                    x.ideEstado == 1 &&
+                    x.bitMensual == true &&
+                    x.txtAnio == anio)
+                .Include(x => x.convenio)
+                    .ThenInclude(c => c.oficinasProponentes)
+                .AsQueryable();
+
+            if (user.IsInRole("CONVENIOS_ROL_COORDINADOR")
+                && !user.IsInRole("CONVENIOS_ROL_SUPERVISOR")
+                && !user.IsInRole("CONVENIOS_ROL_ADMINISTRADOR"))
+            {
+                query = query.Where(e =>
+                    e.convenio != null &&
+                    e.convenio.oficinasProponentes.Any(o =>
+                        o.ideCoordinadorTitular == personaId ||
+                        o.ideCoordinadorAlterno == personaId));
+            }
+
+            var evaluaciones = await query.ToListAsync();
+
+            return evaluaciones;
+        }
+
+        public async Task<IEnumerable<EvaluacionAnualEntity>> GetAllEvaluacionMensualAsync(string? anio, int? ideConvenio, int? ideOficinaProponente, int? ideContraparte)
+        {
+            var user = _userPrincipalService.GetCurrentUser();
+            Int32.TryParse(user.FindFirstValue("personaId"), out int personaId);
+
+            var query = _context.EvaluacionAnualEntity
+                .Where(x =>
+                    x.ideEstado == 1 &&
+                    x.bitMensual == true &&
+                    x.txtAnio == anio)
+                .Include(x => x.convenio)
+                    .ThenInclude(c => c.oficinasProponentes)
+                .Include(x => x.convenio)
+                    .ThenInclude(c => c.contrapartes)
+                .AsQueryable();
+
+            
+            if (ideConvenio > 0)
+            {
+                query = query.Where(e =>
+                    e.ideConvenio == ideConvenio);
+            }
+
+            if (ideOficinaProponente > 0)
+            {
+                query = query.Where(e =>
+                    e.convenio != null &&
+                    e.convenio.oficinasProponentes.Any(o =>
+                        o.ideOficinaProponente == ideOficinaProponente));
+            }
+
+            if (ideContraparte > 0)
+            {
+                query = query.Where(e =>
+                    e.convenio != null &&
+                    e.convenio.contrapartes.Any(c =>
+                        c.ideContraparte == ideContraparte));
+            }
+
+            if (user.IsInRole("CONVENIOS_ROL_COORDINADOR")
+                && !user.IsInRole("CONVENIOS_ROL_SUPERVISOR")
+                && !user.IsInRole("CONVENIOS_ROL_ADMINISTRADOR"))
+            {
+                query = query.Where(e =>
+                    e.convenio != null &&
+                    e.convenio.oficinasProponentes.Any(o =>
+                        o.ideCoordinadorTitular == personaId ||
+                        o.ideCoordinadorAlterno == personaId));
+            }
+
+            var evaluaciones = await query.ToListAsync();
+
+            return evaluaciones;
+        }
+
+
+
 
         public async Task<EvaluacionAnualEntity> GetByIdAsync(int id)
         {
@@ -91,5 +209,6 @@ namespace wsConvenios.Repositories
             _context.EvaluacionAnualEntity.UpdateRange(evaluaciones);
             await _context.SaveChangesAsync();
         }
+
     }
 }

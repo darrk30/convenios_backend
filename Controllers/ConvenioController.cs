@@ -19,6 +19,7 @@ using System.IO;
 using Microsoft.AspNetCore.Authorization;
 using System.Globalization;
 using System.ComponentModel;
+using System.Runtime.InteropServices.Marshalling;
 
 namespace wsConvenios.Controllers
 {
@@ -55,6 +56,30 @@ namespace wsConvenios.Controllers
             }
             return rpta;
         }
+
+        [HttpGet("get-all-by-estado/{ideEstadoConvenio}")]
+
+        public async Task<ActionResult<RespuestaResponse>> GetAllFilterAsync(int ideEstadoConvenio)
+        {
+            RespuestaResponse rpta = new RespuestaResponse();
+            try
+            {
+                var entidad = await _convenioService.GetAllFilterAsync(ideEstadoConvenio);
+
+                rpta.exitoso = true;
+                rpta.respuesta = 1;
+                rpta.mensaje = "";
+                rpta.datos = entidad;
+            }
+            catch
+            {
+                rpta.exitoso = false;
+                rpta.respuesta = 2;
+                rpta.mensaje = "Error";
+            }
+            return rpta;
+        }
+
 
         [HttpGet("{id}")]
         public async Task<ActionResult<RespuestaResponse>> GetByIdAsync(int id)

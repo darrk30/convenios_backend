@@ -1,10 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using wsConvenios.Services;
+using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
+using wsConvenios.Context;
 using wsConvenios.Models;
 using wsConvenios.Repositories;
-using wsConvenios.Context;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authorization;
+using wsConvenios.Services;
 
 namespace wsConvenios.Controllers
 {
@@ -64,6 +65,76 @@ namespace wsConvenios.Controllers
             return rpta;
         }
 
+        [HttpGet("get-all-by-tipo-evaluacion/{tipoEvaluacion}")]
+        public async Task<ActionResult<RespuestaResponse>> GetAllByTipoEvaluacionAsync(int tipoEvaluacion)
+        {
+            RespuestaResponse rpta = new RespuestaResponse();
+            try
+            {
+                var entidad = await _evaluacionAnualService.GetAllByTipoEvaluacionAsync(tipoEvaluacion);
+
+                rpta.exitoso = true;
+                rpta.respuesta = 1;
+                rpta.mensaje = "";
+                rpta.datos = entidad;
+            }
+            catch
+            {
+                rpta.exitoso = false;
+                rpta.respuesta = 2;
+                rpta.mensaje = "Error";
+            }
+            return rpta;
+        }
+
+        [HttpGet("get-all-seguimiento-mensual/{anio}")]
+        public async Task<ActionResult<RespuestaResponse>> GetAllEvaluacionMensualAsync(string anio)
+        {
+            RespuestaResponse rpta = new RespuestaResponse();
+            try
+            {
+                var entidad = await _evaluacionAnualService.GetAllEvaluacionMensualAsync(anio);
+
+                rpta.exitoso = true;
+                rpta.respuesta = 1;
+                rpta.mensaje = "";
+                rpta.datos = entidad;
+            }
+            catch
+            {
+                rpta.exitoso = false;
+                rpta.respuesta = 2;
+                rpta.mensaje = "Error";
+            }
+            return rpta;
+        }
+
+        [HttpGet("get-all-seguimiento-mensual-filtered")]
+        public async Task<ActionResult<RespuestaResponse>> GetAllEvaluacionMensualAsync(
+            [FromQuery] string? anio,
+             [FromQuery] int? ideConvenio,
+              [FromQuery] int? ideOficinaProponente,
+               [FromQuery] int? ideContraparte)
+        {
+            RespuestaResponse rpta = new RespuestaResponse();
+            try
+            {
+                var entidad = await _evaluacionAnualService.GetAllEvaluacionMensualFilteredAsync(anio,ideConvenio,ideOficinaProponente,ideContraparte);
+
+                rpta.exitoso = true;
+                rpta.respuesta = 1;
+                rpta.mensaje = "";
+                rpta.datos = entidad;
+            }
+            catch
+            {
+                rpta.exitoso = false;
+                rpta.respuesta = 2;
+                rpta.mensaje = "Error";
+            }
+            return rpta;
+        }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<RespuestaResponse>> GetByIdAsync(int id)
         {
@@ -80,7 +151,7 @@ namespace wsConvenios.Controllers
                 rpta.exitoso = true;
                 rpta.respuesta = 1;
                 rpta.mensaje = "";
-                rpta.datos = entidad;
+                rpta.dato = entidad;
             }
             catch
             {
@@ -159,6 +230,8 @@ namespace wsConvenios.Controllers
             }
             return rpta;
         }
+
+     
 
     }
 }

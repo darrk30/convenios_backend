@@ -12,7 +12,6 @@ namespace wsConvenios.Entities
         [Column("ideContraparte")]
         public int ideContraparte { get; set; }
         [Column("ideConvenio")]
-
         
         public int? ideConvenio { get; set; }
         [JsonIgnore]

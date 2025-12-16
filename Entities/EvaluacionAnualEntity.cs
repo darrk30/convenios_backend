@@ -30,5 +30,21 @@ namespace wsConvenios.Entities
 		public DateTime? fecEvaluacion { get; set; }
 		[Column("txtActividadEspecifica")]
 		public string? txtActividadEspecifica { get; set; }
-	}
+
+        [Column("bitTieneInforme")]
+        public bool? bitTieneInforme { get; set; }
+        [Column("bitCumpleObjetivo")]
+        public bool? bitCumpleObjetivo { get; set; }
+        [Column("txtComentarios")]
+        public string? txtComentarios { get; set; }
+        [Column("txtSugerencias")]
+        public string? txtSugerencias { get; set; }
+        [Column("txtAnio")]
+        public string? txtAnio { get; set; }
+		[Column("txtMes")]
+        public string? txtMes { get; set; }
+        [Column("bitMensual")]
+        public bool? bitMensual { get; set; }
+
+    }
 }
