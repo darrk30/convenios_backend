@@ -1,10 +1,11 @@
 
 using AutoMapper;
-using wsConvenios.Entities;
-using wsConvenios.Models;
-using wsConvenios.Context;
+using iText.Commons.Actions.Contexts;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
+using wsConvenios.Context;
+using wsConvenios.Entities;
+using wsConvenios.Models;
 using wsConvenios.Repositories;
 
 
@@ -147,6 +148,24 @@ namespace wsConvenios.Services
                 .OrderBy(r => r.ideConvenio)
                 .ToList();
             return resultado;
+        }
+
+
+
+        public async Task<IEnumerable<EvaluacionAnualResponse>> GetAllFilteredAsync(int tipoEvaluacion, string? anio, IEnumerable<int>? ideTipoConvenio, int? ideEstadoConvenio, IEnumerable<int>? ideOficinaProponente, IEnumerable<int>? ideContraparte, IEnumerable<int>? idePais, int? ideConvenio)
+        {
+            var lista = await _evaluacionAnualRepository.GetAllFilteredAsync(tipoEvaluacion, anio, ideTipoConvenio, ideEstadoConvenio, ideOficinaProponente, ideContraparte, idePais, ideConvenio);
+
+            return _mapper.Map<List<EvaluacionAnualResponse>>(lista);
+
+        }
+
+        public async Task<IEnumerable<EvaluacionAnualResponse>> GetAllExportAsync(EvaluacionAnualReportingQuery filterData)
+        {
+            //var lista = await _evaluacionAnualRepository.GetAllExportAsync(filterData);
+            var lista = await _evaluacionAnualRepository.GetAllFilteredAsync(filterData.tipoReporte, filterData.ideAnio.ToString(), filterData.ideTipoConvenio, filterData.ideEstadoConvenio,filterData.ideOrganoEjecutor, filterData.ideContraparte, filterData.idePais, filterData.ideConvenio);
+
+            return _mapper.Map<List<EvaluacionAnualResponse>>(lista);
         }
 
 
