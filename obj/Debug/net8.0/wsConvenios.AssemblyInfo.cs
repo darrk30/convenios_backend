@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5d5c6d43477ea9a5454d8737142ce6e074112cb4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+728acc66a41df571b03e74c78ce15833262e0a7d")]
 [assembly: System.Reflection.AssemblyProductAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

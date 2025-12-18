@@ -14,10 +14,12 @@ namespace wsConvenios.Controllers
     public class ArchivoController : ControllerBase
     {
         private readonly IArchivoService _archivoService;
+        private readonly IWebHostEnvironment _env;
 
-        public ArchivoController(IArchivoService archivoService)
+        public ArchivoController(IArchivoService archivoService, IWebHostEnvironment env)
         {
             _archivoService = archivoService;
+            _env = env;
         }
 
         [HttpGet]
@@ -112,6 +114,28 @@ namespace wsConvenios.Controllers
         //     }
         //     return rpta;
         // }
+
+
+        [HttpGet("descargar-by-filename/{nombreArchivo}")]
+        public IActionResult Descargar(string nombreArchivo)
+        {
+            // Ruta donde se almacenan los archivos
+            var rutaArchivos = Path.Combine(_env.WebRootPath, "files");
+
+            var rutaCompleta = Path.Combine(rutaArchivos, nombreArchivo);
+
+            if (!System.IO.File.Exists(rutaCompleta))
+            {
+                return NotFound("Archivo no encontrado");
+            }
+
+            var contentType = "application/octet-stream";
+            var fileBytes = System.IO.File.ReadAllBytes(rutaCompleta);
+
+            return File(fileBytes, contentType, nombreArchivo);
+        }
+
+
 
 
         [Authorize(Roles = "CONVENIOS_ROL_ADMINISTRADOR")]
