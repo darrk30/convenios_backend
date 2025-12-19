@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using wsConvenios.Entities;
 
@@ -8,6 +9,8 @@ namespace wsConvenios.Services
     public interface IConvenioService
     {
         Task<IEnumerable<ConvenioResponse>> GetAllAsync();
+
+        Task<IEnumerable<ConvenioResponse>> GetAllFilterAsync(int ideEstadoConvenio);
         Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync(ReportingQuery filterData);
         Task<IEnumerable<ReporteResumenEnGestionResponse>> GetAllEnGestionToResumenAsync(ReportingQuery filterData);
         Task<IEnumerable<ReporteDetalladoResponse>> GetAllExportToDetalladoAsync(ReportingQuery filterData);

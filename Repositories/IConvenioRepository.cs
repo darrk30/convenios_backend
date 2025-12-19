@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using wsConvenios.Entities;
 using wsConvenios.Models;
 
@@ -11,6 +12,7 @@ namespace wsConvenios.Repositories
         Task<IEnumerable<VwReporteResumenEnGestionEntity>> GetAllEnGestionToResumenAsync(ReportingQuery filterData);
         Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync(ReportingQuery filterData);
         Task<IEnumerable<ConvenioEntity>> GetAllAsync();
+        //Task<ActionResult<ConvenioEntity>> GetAllFilterAsync(int ideEstado);
         Task<ConvenioEntity> GetByUuidAsync(Guid uuid);
         Task<ConvenioEntity> GetByIdAsync(int id);
         Task<ConvenioEntity> AddAsync(ConvenioEntity entidad);

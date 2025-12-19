@@ -14,7 +14,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+728acc66a41df571b03e74c78ce15833262e0a7d")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f8cdac4da0f17dfa3ca22d6ecddad8d9c135d201")]
+>>>>>>> memo-860-2025-sg
 [assembly: System.Reflection.AssemblyProductAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wsConvenios")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
