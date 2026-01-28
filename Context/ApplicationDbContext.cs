@@ -50,5 +50,8 @@ namespace wsConvenios.Context
         public DbSet<VwReporteResumenEnGestionEntity> VwReporteResumenEnGestionEntity { get; set; }
         public DbSet<VwReporteDetalladoEntity> VwReporteDetalladoEntity { get; set; }
         public DbSet<ExpedienteEntity> ExpedienteEntity { get; set; }
+        public DbSet<EtapaEnGestionEntity> EtapaEnGestionEntity { get; set; }
+        public DbSet<ActividadEnGestionEntity> ActividadEnGestionEntity { get; set; }
+        public DbSet<EtapaEnGestionVsActividadEnGestionEntity> EtapaEnGestionVsActividadEnGestionEntity { get; set; }        
     }
 }

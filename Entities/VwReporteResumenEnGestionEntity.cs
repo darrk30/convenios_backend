@@ -34,5 +34,11 @@ namespace wsConvenios.Entities
         public DateTime? fecEmisionDatetime { get; set; }            
         [Column("txtDependencia")]
         public string? txtDependencia { get; set; }
+        [Column("txtEtapaEnGestion")]
+        public string? txtEtapaEnGestion { get; set; }
+        [Column("txtActividadEnGestion")]
+        public string? txtActividadEnGestion { get; set; }
+        [Column("ideResponsableOPPM")]
+        public int? ideResponsableOPPM { get; set; }
     }
 }

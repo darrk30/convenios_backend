@@ -140,6 +140,9 @@ namespace wsConvenios.Services
             entidad.txtArchivoBaseLegal = entidadRequest.txtArchivoBaseLegal;
             entidad.txtArchivoBaseLegalRuta = entidadRequest.txtArchivoBaseLegalRuta;
             entidad.numCostoTotalMonetario = entidadRequest.numCostoTotalMonetario;
+            entidad.ideEtapaEnGestion = entidadRequest.ideEtapaEnGestion;
+            entidad.ideActividadEnGestion = entidadRequest.ideActividadEnGestion;
+            entidad.ideResponsableOPPM = entidadRequest.ideResponsableOPPM;
 
 
             await _convenioRepository.UpdateAsync(entidad);

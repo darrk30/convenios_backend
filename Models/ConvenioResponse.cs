@@ -34,7 +34,9 @@ namespace wsConvenios.Models
         public string? txtArchivoBaseLegalRuta { get; set; }
         public IFormFile? archivo { get; set; }
         public Guid? uuid { get; set; }
-
+        public int? ideEtapaEnGestion { get; set; }
+        public int? ideActividadEnGestion { get; set; }
+        public int? ideResponsableOPPM { get; set; }
         public virtual ICollection<ContraparteResponse>? contrapartes { get; set; }
         public virtual ICollection<OficinaProponenteResponse>? oficinasProponentes { get; set; }
         public virtual ICollection<ArchivoResponse>? archivos { get; set; }

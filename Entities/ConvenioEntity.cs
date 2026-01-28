@@ -97,6 +97,12 @@ namespace wsConvenios.Entities
         public int? ideEstadoTrazabilidad { get; set; }
         [Column("uuid")]
         public Guid? uuid { get; set; }
+        [Column("ideEtapaEnGestion")]
+        public int? ideEtapaEnGestion { get; set; }
+        [Column("ideActividadEnGestion")]
+        public int? ideActividadEnGestion { get; set; }
+        [Column("ideResponsableOPPM")]
+        public int? ideResponsableOPPM { get; set; }
 
         public virtual ICollection<ContraparteEntity>? contrapartes { get; set; }
         public virtual ICollection<OficinaProponenteEntity>? oficinasProponentes { get; set; }

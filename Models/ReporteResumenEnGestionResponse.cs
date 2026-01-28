@@ -15,5 +15,8 @@
         public string? fecEmision { get; set; }
         public DateTime? fecEmisionDatetime { get; set; }
         public string? txtDependencia { get; set; }
+        public string? txtEtapaEnGestion { get; set; }
+        public string? txtActividadEnGestion { get; set; }
+        public int? ideResponsableOPPM { get; set; }
     }
 }

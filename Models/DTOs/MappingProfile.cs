@@ -96,6 +96,8 @@ namespace wsConvenios.Models.DTOs
             CreateMap<ExpedienteRequest, ExpedienteEntity>();
             CreateMap<ExpedienteEntity, ExpedienteResponse>();
             CreateMap<ExpedienteResponse, ExpedienteEntity>();
+            CreateMap<EtapaEnGestionEntity, EtapaEnGestionResponse>();
+            CreateMap<ActividadEnGestionEntity, ActividadEnGestionResponse>();
         }
     }
 }

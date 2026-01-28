@@ -173,6 +173,12 @@ builder.Services.AddScoped<IExpedienteService, ExpedienteService>();
 builder.Services.AddScoped<ITipoConvenioRepository, TipoConvenioRepository>();
 builder.Services.AddScoped<ITipoConvenioService, TipoConvenioService>();
 builder.Services.AddScoped<INotificacionRepository, NotificacionRepository>();
+
+builder.Services.AddScoped<IEtapaEnGestionService, EtapaEnGestionService>();
+builder.Services.AddScoped<IEtapaEnGestionRepository, EtapaEnGestionRepository>();
+builder.Services.AddScoped<IActividadEnGestionService, ActividadEnGestionService>();
+builder.Services.AddScoped<IActividadEnGestionRepository, ActividadEnGestionRepository>();
+
 builder.Services.AddScoped<IUserPrincipalService, UserPrincipalService>();
 
 builder.Services.AddSingleton<IKeycloakTokenProvider, KeycloakTokenProvider>();

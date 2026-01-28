@@ -756,38 +756,41 @@ namespace wsConvenios.Controllers
                 }
 
 
-                worksheet.Cells["A3:D3"].Merge = true;
+                worksheet.Cells["A3:G3"].Merge = true;
                 worksheet.Cells["A3"].Value = "DATOS DEL CONVENIO";
                 worksheet.Row(1).Height = 26.5;
                 worksheet.Row(2).Height = 9.25;
 
-                worksheet.Cells["E3:J3"].Merge = true;
-                worksheet.Cells["E3"].Value = "INICIO DE SOLICITUD";
+                worksheet.Cells["H3:M3"].Merge = true;
+                worksheet.Cells["H3"].Value = "INICIO DE SOLICITUD";
 
-                worksheet.Cells["K3:O3"].Merge = true;
-                worksheet.Cells["K3"].Value = "UBICACIÓN ACTUAL";
+                worksheet.Cells["N3:R3"].Merge = true;
+                worksheet.Cells["N3"].Value = "UBICACIÓN ACTUAL";
 
                 // Encabezado de la tabla
                 worksheet.Cells["A4"].Value = $"TIPO DE CONVENIO\r\n(DESPLEGABLE MARCO, ESPECÍFICO, COLABORACIÓN Y EQUIVALENTE)\r\n";
                 worksheet.Cells["B4"].Value = $"CONTRAPARTE";
                 worksheet.Cells["C4"].Value = $"CONVENIO";
                 worksheet.Cells["D4"].Value = "OBJETO";
-                worksheet.Cells["E4"].Value = "N° EXPEDIENTE";
-                worksheet.Cells["F4"].Value = "TIPO DE DOCUMENTO";
-                worksheet.Cells["G4"].Value = "N° DOCUMENTO INICIAL DE SOLICITUD DE CONVENIO";
-                worksheet.Cells["H4"].Value = "FECHA DE INGRESO DE SOLICITUD";
-                worksheet.Cells["I4"].Value = "TIEMPO TRANSCURRIDO (DÍAS desde ingreso de solicitud)";//Agregado por Alejandro
-                worksheet.Cells["J4"].Value = "ÓRGANO PROPONENTE";
-                worksheet.Cells["K4"].Value = "ÁREA DONDE SE ENCUENTRA";
-                worksheet.Cells["L4"].Value = "TIPO DE DOCUMENTO";
-                worksheet.Cells["M4"].Value = "N° DOCUMENTO DE RECEPCIÓN";
-                worksheet.Cells["N4"].Value = "FECHA DE RECEPCIÓN";
-                worksheet.Cells["O4"].Value = "TIEMPO TRANSCURRIDO (DÍAS desde que se lo remitieron)";
+                worksheet.Cells["E4"].Value = "ETAPA";
+                worksheet.Cells["F4"].Value = "ACTIVIDAD";
+                worksheet.Cells["G4"].Value = "RESPONSABLE OPPM";
+                worksheet.Cells["H4"].Value = "N° EXPEDIENTE";
+                worksheet.Cells["I4"].Value = "TIPO DE DOCUMENTO";
+                worksheet.Cells["J4"].Value = "N° DOCUMENTO INICIAL DE SOLICITUD DE CONVENIO";
+                worksheet.Cells["K4"].Value = "FECHA DE INGRESO DE SOLICITUD";
+                worksheet.Cells["L4"].Value = "TIEMPO TRANSCURRIDO (DÍAS desde ingreso de solicitud)";//Agregado por Alejandro
+                worksheet.Cells["M4"].Value = "ÓRGANO PROPONENTE";
+                worksheet.Cells["N4"].Value = "ÁREA DONDE SE ENCUENTRA";
+                worksheet.Cells["O4"].Value = "TIPO DE DOCUMENTO";
+                worksheet.Cells["P4"].Value = "N° DOCUMENTO DE RECEPCIÓN";
+                worksheet.Cells["Q4"].Value = "FECHA DE RECEPCIÓN";
+                worksheet.Cells["R4"].Value = "TIEMPO TRANSCURRIDO (DÍAS desde que se lo remitieron)";
 
 
 
                 // Aplicar formato a los encabezados
-                using (var range = worksheet.Cells["A3:O4"])
+                using (var range = worksheet.Cells["A3:R4"])
                 {
                     range.Style.Font.Name = "Segoe UI";
                     range.Style.Font.Size = 11; // opcional
@@ -816,19 +819,23 @@ namespace wsConvenios.Controllers
                 worksheet.Column(2).Width = 18.29;  // Contraparte
                 worksheet.Column(3).Width = 24.71;  // Convenio
                 worksheet.Column(4).Width = 69.29;  // Objeto
-                worksheet.Column(5).Width = 17.71;  // N Expediente
-                worksheet.Column(6).Width = 21;  // Tipo de Documento
-                worksheet.Column(7).Width = 21;  // N documento Inicial
-                worksheet.Column(8).Width = 21; // Fecha Ingreso Solicitud
-                worksheet.Column(9).Width = 14.43; // Tiempo transcurrido desde inicio
-                worksheet.Column(10).Width = 21; // Organo Proponente
-                worksheet.Column(11).Width = 18.43; // Area donde se encuentra
-                worksheet.Column(12).Width = 21;  // Tipo de Documento
+                worksheet.Column(5).Width = 24.71;  // Etapa
+                worksheet.Column(6).Width = 24.71;  // Actividad
+                worksheet.Column(7).Width = 24.71;  // Encargado OPPM
+                worksheet.Column(8).Width = 17.71;  // N Expediente
+                worksheet.Column(9).Width = 21;  // Tipo de Documento
+                worksheet.Column(10).Width = 21;  // N documento Inicial
+                worksheet.Column(11).Width = 21; // Fecha Ingreso Solicitud
+                worksheet.Column(12).Width = 14.43; // Tiempo transcurrido desde inicio
+                worksheet.Column(13).Width = 21; // Organo Proponente
+                worksheet.Column(14).Width = 18.43; // Area donde se encuentra
+                worksheet.Column(15).Width = 21;  // Tipo de Documento
                 worksheet.Column(13).Width = 23.14; // N documento recepcion
                 worksheet.Column(14).Width = 14.43; // Fecha de recepcion actual
                 worksheet.Column(15).Width = 14.43; // Tiempo transcurido actual
 
-
+                var responsablesOPPM = new List<string> { "Ana Toledo", "Evelyn de Almeida", "Ivan Vasquez", "Maria del Carmen Cerpa", "Maria Galan", "Daniela Matos" };
+                                                                    
                 var datosAgrupados = datos
                     .GroupBy(x => x.ideConvenio)
                     .Select(g => new
@@ -838,6 +845,9 @@ namespace wsConvenios.Controllers
                         txtInstitucion = string.Join("; ", g.Select(x => x.txtInstitucion).Distinct()),
                         txtConvenio = g.First().txtConvenio,
                         txtObjetivoConvenio = g.First().txtObjetivoConvenio,
+                        txtEtapaEnGestion = g.First().txtEtapaEnGestion,
+                        txtActividadEnGestion = g.First().txtActividadEnGestion,
+                        txtResponsableOPPM = responsablesOPPM.ElementAtOrDefault((g.First().ideResponsableOPPM - 1) ?? (-1)),
                         txtExpediente = string.Join("; ", g.Select(x => x.txtExpediente).Distinct()),
                         txtTipoDocumentoInicial = g.OrderBy(x => x.fecEmisionDatetime).Select(x => x.txtTipoDocumento).First(),
                         txtNumeroDocumentoInicial = g.OrderBy(x => x.fecEmisionDatetime).Select(x => x.txtNumeroDocumento).First(),
@@ -858,28 +868,31 @@ namespace wsConvenios.Controllers
                     worksheet.Cells[row, 2].Value = item.txtInstitucion ?? "";
                     worksheet.Cells[row, 3].Value = item.txtConvenio ?? "";
                     worksheet.Cells[row, 4].Value = item.txtObjetivoConvenio ?? "";
-                    worksheet.Cells[row, 5].Value = item.txtExpediente ?? "";
-                    worksheet.Cells[row, 6].Value = item.txtTipoDocumentoInicial ?? "";
-                    worksheet.Cells[row, 7].Value = item.txtNumeroDocumentoInicial ?? "";
-                    worksheet.Cells[row, 8].Value = item.txtFechaEmisionDocumentoInicial ?? "";
+                    worksheet.Cells[row, 5].Value = item.txtEtapaEnGestion ?? "";
+                    worksheet.Cells[row, 6].Value = item.txtActividadEnGestion ?? "";
+                    worksheet.Cells[row, 7].Value = item.txtResponsableOPPM ?? "";
+                    worksheet.Cells[row, 8].Value = item.txtExpediente ?? "";
+                    worksheet.Cells[row, 9].Value = item.txtTipoDocumentoInicial ?? "";
+                    worksheet.Cells[row, 10].Value = item.txtNumeroDocumentoInicial ?? "";
+                    worksheet.Cells[row, 11].Value = item.txtFechaEmisionDocumentoInicial ?? "";
 
                     if (DateTime.TryParseExact(item.txtFechaEmisionDocumentoInicial, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fechaDocInicial))
                     {
-                        worksheet.Cells[row, 9].Value = Convert.ToInt32((DateTime.Now - fechaDocInicial).TotalDays);
+                        worksheet.Cells[row, 12].Value = Convert.ToInt32((DateTime.Now - fechaDocInicial).TotalDays);
                     }
                     
-                    worksheet.Cells[row, 10].Value = item.txtOrganoProponente ?? "";
-                    worksheet.Cells[row, 11].Value = item.txtAreaActual ?? "";
-                    worksheet.Cells[row, 12].Value = item.txtTipoDocumentoActual ?? "";
-                    worksheet.Cells[row, 13].Value = item.txtNumeroDocumentoActual ?? "";
-                    worksheet.Cells[row, 14].Value = item.txtFechaEmisionDocumentoActual ?? "";
+                    worksheet.Cells[row, 13].Value = item.txtOrganoProponente ?? "";
+                    worksheet.Cells[row, 14].Value = item.txtAreaActual ?? "";
+                    worksheet.Cells[row, 15].Value = item.txtTipoDocumentoActual ?? "";
+                    worksheet.Cells[row, 16].Value = item.txtNumeroDocumentoActual ?? "";
+                    worksheet.Cells[row, 17].Value = item.txtFechaEmisionDocumentoActual ?? "";
 
                     if (DateTime.TryParseExact(item.txtFechaEmisionDocumentoActual, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fechaDocActual))
                     {
-                        worksheet.Cells[row, 15].Value = Convert.ToInt32((DateTime.Now - fechaDocActual).TotalDays);
+                        worksheet.Cells[row, 18].Value = Convert.ToInt32((DateTime.Now - fechaDocActual).TotalDays);
                     }
 
-                    using (var range = worksheet.Cells[$"A{row}:O{row}"])
+                    using (var range = worksheet.Cells[$"A{row}:R{row}"])
                     {
                         range.Style.Font.Name = "Segoe UI";
                         range.Style.Font.Size = 10; // opcional
