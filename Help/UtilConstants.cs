@@ -13,6 +13,6 @@
         public const int NOESPECIFICA = 2;
         public const int VIGENTE = 3;
         public const int ENGESTION = 4;
-
+        public const int CANCELADO = 5;
     }
 }

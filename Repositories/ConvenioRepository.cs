@@ -76,8 +76,12 @@ namespace wsConvenios.Repositories
                 .ToList();
 
                 var fecEmision = convenio.expedientes.OrderBy(e => e.fecEmision).Select(e => e.fecEmision).FirstOrDefault();
-                
-                if ((fecEmision is null) || (convenio.ideEstadoConvenio != EstadosConvenios.ENGESTION))
+
+                if (convenio.ideEstadoConvenio == EstadosConvenios.CANCELADO)
+                {
+                    convenio.diasTranscurridos = "CANCELADO";
+                }
+                else if ((fecEmision is null) || (convenio.ideEstadoConvenio != EstadosConvenios.ENGESTION))
                 {
                     convenio.diasTranscurridos = "NO APLICA";
                 }

@@ -115,8 +115,8 @@ namespace wsConvenios.Controllers
             RespuestaResponse rpta = new RespuestaResponse();
             try
             {
-                // 1. Validación del archivo solo si ideEstadoConvenio != 4
-                if (entidadRequest.ideEstadoConvenio != 4)
+                // 1. Validación del archivo solo si ideEstadoConvenio != 4 && ideEstadoConvenio != 5
+                if ((entidadRequest.ideEstadoConvenio != 4) && (entidadRequest.ideEstadoConvenio != 5))
                 {
                     if (entidadRequest.archivo == null || entidadRequest.archivo.Length == 0)
                     {
@@ -130,8 +130,8 @@ namespace wsConvenios.Controllers
                 // Variable para almacenar el nombre final del archivo
                 string? uuidFileName = null;
 
-                // 3. Si NO es estado 4, se procesa el archivo
-                if (entidadRequest.ideEstadoConvenio != 4)
+                // 3. Si NO es estado 4 o 5, se procesa el archivo
+                if ((entidadRequest.ideEstadoConvenio != 4) && (entidadRequest.ideEstadoConvenio != 5))
                 {
                     string fileExtension = Path.GetExtension(entidadRequest.archivo.FileName);
 
@@ -145,7 +145,7 @@ namespace wsConvenios.Controllers
                 var entidad = await _convenioService.AddAsync(entidadRequest);
 
                 // 5. Guardar el archivo físico si corresponde
-                if (entidadRequest.ideEstadoConvenio != 4 && uuidFileName != null)
+                if ((entidadRequest.ideEstadoConvenio != 4) && (entidadRequest.ideEstadoConvenio != 5) && uuidFileName != null)
                 {
                     var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/base_legal", uuidFileName);
 
