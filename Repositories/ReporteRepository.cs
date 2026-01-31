@@ -19,15 +19,15 @@ namespace wsConvenios.Repositories
         {
 
             var convenios = await _context.ConvenioEntity
-                .Where(c => c.fecInicio != null && c.ideEstado == 1)
-                .ToListAsync();
-
-            var conveniosYProyectos = await _context.ConvenioEntity
                 .Where(c => c.ideEstado == 1)
                 .ToListAsync();
-            var proyectos = conveniosYProyectos.Where(x => new int?[] { EstadosConvenios.ENGESTION }.Contains(x.ideEstadoConvenio)).ToList();
+            var total = convenios.Count;
 
-            convenios = convenios.Where(x => new int?[] { EstadosConvenios.FINALIZADO, EstadosConvenios.NOESPECIFICA, EstadosConvenios.VIGENTE }.Contains(x.ideEstadoConvenio)).ToList();
+            var proyectos = convenios.Where(x => new int?[] { EstadosConvenios.ENGESTION }.Contains(x.ideEstadoConvenio)).ToList();
+            var totalProyectos = proyectos.Count;
+
+            convenios = convenios.Where(x => x.fecInicio != null).Where(x => new int?[] { EstadosConvenios.FINALIZADO, EstadosConvenios.NOESPECIFICA, EstadosConvenios.VIGENTE}.Contains(x.ideEstadoConvenio)).ToList();
+            var totalVigentes = convenios.Count(c => c.fecInicio <= DateTime.Today && c.fecFinalizacion >= DateTime.Today);
 
             var anios = convenios
                 .Select(c => c.fecInicio.Value.Year)
@@ -36,11 +36,6 @@ namespace wsConvenios.Repositories
                 .OrderBy(x => x)
                 .ToList();
             
-            var totalProyectos = proyectos.Count;
-            var total = convenios.Count + proyectos.Count;
-            var totalVigentes = convenios.Count(c =>
-                c.fecInicio <= DateTime.Today && c.fecFinalizacion >= DateTime.Today);
-
             var conveniosPorAnio = convenios
                 .GroupBy(c => c.fecInicio.Value.Year)
                 .Select(g => new ConveniosPorAnioDto
