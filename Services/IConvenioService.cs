@@ -8,7 +8,7 @@ namespace wsConvenios.Services
 {
     public interface IConvenioService
     {
-        Task<IEnumerable<ConvenioResponse>> GetAllAsync();
+        Task<IEnumerable<ConvenioResponse>> GetAllAsync(ConvenioQuery query);
 
         Task<IEnumerable<ConvenioResponse>> GetAllFilterAsync(int ideEstadoConvenio);
         Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync(ReportingQuery filterData);

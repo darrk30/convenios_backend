@@ -45,9 +45,9 @@ namespace wsConvenios.Services
             _oficinaProponenteRepository = oficinaProponenteRepository;
         }
 
-        public async Task<IEnumerable<ConvenioResponse>> GetAllAsync()
+        public async Task<IEnumerable<ConvenioResponse>> GetAllAsync(ConvenioQuery query)
         {
-            var lista = await _convenioRepository.GetAllAsync();
+            var lista = await _convenioRepository.GetAllAsync(query);
 
             return _mapper.Map<List<ConvenioResponse>>(lista);
         }

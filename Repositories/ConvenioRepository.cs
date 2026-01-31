@@ -27,9 +27,10 @@ namespace wsConvenios.Repositories
             return _context.ConvenioEntity.AsQueryable(); // Retorna la consulta sin ejecutarla
         }
 
-        public async Task<IEnumerable<ConvenioEntity>> GetAllAsync()
+        public async Task<IEnumerable<ConvenioEntity>> GetAllAsync(ConvenioQuery? query = null)
         {
             var convenios = await _context.ConvenioEntity
+                                .Where(x => (query == null) || (query.planTrabajo == null) || (x.bitPlanTrabajo == query.planTrabajo))
                                 .Where(x => x.ideEstado == 1)
                                 .Include(x => x.tipoConvenio)
                                 .Include(x => x.modalidadConvenio)

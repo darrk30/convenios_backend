@@ -36,12 +36,12 @@ namespace wsConvenios.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<RespuestaResponse>> GetAllAsync()
+        public async Task<ActionResult<RespuestaResponse>> GetAllAsync([FromQuery] ConvenioQuery query)
         {
             RespuestaResponse rpta = new RespuestaResponse();
             try
             {
-                var entidad = await _convenioService.GetAllAsync();
+                var entidad = await _convenioService.GetAllAsync(query);
 
                 rpta.exitoso = true;
                 rpta.respuesta = 1;

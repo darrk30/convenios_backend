@@ -11,7 +11,7 @@ namespace wsConvenios.Repositories
         Task<IEnumerable<VwReporteResumenEntity>> GetAllExportToResumenAsync(ReportingQuery filterData);
         Task<IEnumerable<VwReporteResumenEnGestionEntity>> GetAllEnGestionToResumenAsync(ReportingQuery filterData);
         Task<IEnumerable<VwReporteDetalladoEntity>> GetAllExportToDetalladoAsync(ReportingQuery filterData);
-        Task<IEnumerable<ConvenioEntity>> GetAllAsync();
+        Task<IEnumerable<ConvenioEntity>> GetAllAsync(ConvenioQuery? query = null);
         //Task<ActionResult<ConvenioEntity>> GetAllFilterAsync(int ideEstado);
         Task<ConvenioEntity> GetByUuidAsync(Guid uuid);
         Task<ConvenioEntity> GetByIdAsync(int id);
