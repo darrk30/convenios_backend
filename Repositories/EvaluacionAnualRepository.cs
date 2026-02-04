@@ -131,7 +131,6 @@ namespace wsConvenios.Repositories
                 .Include(x => x.convenio)
                     .ThenInclude(c => c.contrapartes)
                 .AsQueryable();
-
             
             if (ideConvenio > 0)
             {
@@ -144,7 +143,7 @@ namespace wsConvenios.Repositories
                 query = query.Where(e =>
                     e.convenio != null &&
                     e.convenio.oficinasProponentes.Any(o =>
-                        o.ideOficinaProponente == ideOficinaProponente));
+                        o.ideOficina == ideOficinaProponente));
             }
 
             if (ideContraparte > 0)
@@ -152,7 +151,7 @@ namespace wsConvenios.Repositories
                 query = query.Where(e =>
                     e.convenio != null &&
                     e.convenio.contrapartes.Any(c =>
-                        c.ideContraparte == ideContraparte));
+                        c.ideInstitucion == ideContraparte));
             }
 
             if (user.IsInRole("CONVENIOS_ROL_COORDINADOR")
