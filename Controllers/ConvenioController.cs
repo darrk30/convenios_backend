@@ -57,14 +57,13 @@ namespace wsConvenios.Controllers
             return rpta;
         }
 
-        [HttpGet("get-all-by-estado/{ideEstadoConvenio}")]
-
-        public async Task<ActionResult<RespuestaResponse>> GetAllFilterAsync(int ideEstadoConvenio)
+        [HttpGet("combo")]
+        public async Task<ActionResult<RespuestaResponse>> GetComboAsync([FromQuery] ConvenioQuery query)
         {
             RespuestaResponse rpta = new RespuestaResponse();
             try
             {
-                var entidad = await _convenioService.GetAllFilterAsync(ideEstadoConvenio);
+                var entidad = await _convenioService.GetComboAsync(query);
 
                 rpta.exitoso = true;
                 rpta.respuesta = 1;
@@ -78,8 +77,7 @@ namespace wsConvenios.Controllers
                 rpta.mensaje = "Error";
             }
             return rpta;
-        }
-
+        }        
 
         [HttpGet("{id}")]
         public async Task<ActionResult<RespuestaResponse>> GetByIdAsync(int id)

@@ -52,16 +52,12 @@ namespace wsConvenios.Services
             return _mapper.Map<List<ConvenioResponse>>(lista);
         }
 
-        public async Task<IEnumerable<ConvenioResponse>> GetAllFilterAsync(int ideEstadoConvenio)
+        public async Task<IEnumerable<ConvenioComboResponse>> GetComboAsync(ConvenioQuery query)
         {
-            var lista = await _convenioRepository.GetAllAsync();
-
-            var filtrado = lista.Where(x => x.ideEstadoConvenio == ideEstadoConvenio);
-
-            return _mapper.Map<List<ConvenioResponse>>(filtrado);
+            return await _convenioRepository.GetComboAsync(query); ;
         }
 
-       public async Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync(ReportingQuery filterData)
+        public async Task<IEnumerable<ReporteResumenResponse>> GetAllExportToResumenAsync(ReportingQuery filterData)
         {
             var lista = await _convenioRepository.GetAllExportToResumenAsync(filterData);
 

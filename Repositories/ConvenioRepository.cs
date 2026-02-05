@@ -8,6 +8,7 @@ using wsConvenios.Services;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using wsConvenios.Help;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace wsConvenios.Repositories
 {
@@ -27,10 +28,72 @@ namespace wsConvenios.Repositories
             return _context.ConvenioEntity.AsQueryable(); // Retorna la consulta sin ejecutarla
         }
 
-        public async Task<IEnumerable<ConvenioEntity>> GetAllAsync(ConvenioQuery? query = null)
+        public async Task<IEnumerable<ConvenioComboResponse>> GetComboAsync(ConvenioQuery? request = null)
+        {
+            var query = _context.ConvenioEntity
+                        .Where(x => x.ideEstado == 1)
+                        .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1))
+                            .ThenInclude(o => o.organoEjecutor)
+                        .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1))
+                            .ThenInclude(o => o.personaTitular)
+                        .Include(x => x.oficinasProponentes.Where(o => o.ideEstado == 1))
+                            .ThenInclude(o => o.personaAlterno)
+                        .AsQueryable();
+
+            if (request is null)
+            {
+                return await query.OrderBy(p => p.txtConvenio)
+                .Select(c => new ConvenioComboResponse
+                {
+                    ideConvenio = c.ideConvenio,
+                    txtConvenio = c.txtConvenio ?? ""
+                }).ToListAsync();
+            }
+
+            if (request.ideEstadoConvenio is not null)
+            {
+                query = query.Where(c => c.ideEstadoConvenio == request.ideEstadoConvenio);
+            }
+
+            if (request.planTrabajo is not null)
+            {
+                query = query.Where(x => x.bitPlanTrabajo == request.planTrabajo);
+            }
+
+            if (request.filtrarPorCoordinador == true)
+            {
+                var user = _userPrincipalService.GetCurrentUser();
+                
+                if (user.IsInRole("CONVENIOS_ROL_SUPERVISOR"))
+                {
+                    return new List<ConvenioComboResponse>();
+                }
+
+                if (user.IsInRole("CONVENIOS_ROL_COORDINADOR") && !user.IsInRole("CONVENIOS_ROL_ADMINISTRADOR"))
+                {
+                    Int32.TryParse(user.FindFirstValue("personaId"), out int personaId);
+
+                    query = query.Where((c) => (c.oficinasProponentes != null) &&
+                                                        c.oficinasProponentes
+                                                        .AsEnumerable()
+                                                        .Any((o) => (o.ideCoordinadorTitular == personaId)
+                                                        || (o.ideCoordinadorAlterno == personaId)
+                                                        )
+                                       );
+                }
+            }
+
+            return await query.OrderBy(p => p.txtConvenio)
+            .Select(c => new ConvenioComboResponse
+            {
+                ideConvenio = c.ideConvenio,
+                txtConvenio = c.txtConvenio ?? ""
+            }).ToListAsync();
+        }
+
+        public async Task<IEnumerable<ConvenioEntity>> GetAllAsync(ConvenioQuery? request = null)
         {
             var convenios = await _context.ConvenioEntity
-                                .Where(x => (query == null) || (query.planTrabajo == null) || (x.bitPlanTrabajo == query.planTrabajo))
                                 .Where(x => x.ideEstado == 1)
                                 .Include(x => x.tipoConvenio)
                                 .Include(x => x.modalidadConvenio)
@@ -55,20 +118,40 @@ namespace wsConvenios.Repositories
                                 .OrderByDescending(p => p.fecInicio).ThenBy(p => p.txtConvenio)
                                 .ToListAsync();
 
-            var user = _userPrincipalService.GetCurrentUser();
-            if (user.IsInRole("CONVENIOS_ROL_COORDINADOR") && !user.IsInRole("CONVENIOS_ROL_SUPERVISOR") && !user.IsInRole("CONVENIOS_ROL_ADMINISTRADOR"))
+            if (request is not null)
             {
-                Int32.TryParse(user.FindFirstValue("personaId"), out int personaId);
+                if (request.ideEstadoConvenio is not null)
+                {
+                    convenios = convenios.Where(c => c.ideEstadoConvenio == request.ideEstadoConvenio).ToList();
+                }
 
-                convenios = convenios.Where((c) => (c.oficinasProponentes is not null) &&
-                                                    c.oficinasProponentes
-                                                    .AsEnumerable()
-                                                    .Any((o) => (o.ideCoordinadorTitular == personaId) 
-                                                    || (o.ideCoordinadorAlterno == personaId)
-                                                    )
-                                      ).ToList();
+                if (request.planTrabajo is not null)
+                {
+                    convenios = convenios.Where(x => x.bitPlanTrabajo == request.planTrabajo).ToList();
+                }
+
+                if (request.filtrarPorCoordinador == true)
+                {
+                    var user = _userPrincipalService.GetCurrentUser();
+                    if (user.IsInRole("CONVENIOS_ROL_SUPERVISOR"))
+                    {
+                        convenios = new List<ConvenioEntity>();
+                    }
+                    if (user.IsInRole("CONVENIOS_ROL_COORDINADOR") && !user.IsInRole("CONVENIOS_ROL_ADMINISTRADOR"))
+                    {
+                        Int32.TryParse(user.FindFirstValue("personaId"), out int personaId);
+
+                        convenios = convenios.Where((c) => (c.oficinasProponentes is not null) &&
+                                                            c.oficinasProponentes
+                                                            .AsEnumerable()
+                                                            .Any((o) => (o.ideCoordinadorTitular == personaId)
+                                                            || (o.ideCoordinadorAlterno == personaId)
+                                                            )
+                                              ).ToList();
+                    }
+                }
             }
-            
+                        
             // Ordenar archivos en memoria
             foreach (var convenio in convenios)
             {
