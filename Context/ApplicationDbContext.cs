@@ -9,7 +9,7 @@ namespace wsConvenios.Context
     {
 
 
-
+        //preuba de cambios
         public ApplicationDbContext(DbContextOptions options) : base(options)
         {
         }
