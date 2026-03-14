@@ -4,7 +4,7 @@ using wsConvenios.Entities;
 
 namespace wsConvenios.Context
 {
-    //public partial class ApplicationDbContext : DbContext
+    //public partial class ApplicationDbContext : DbContext cambios
     public partial class ApplicationDbContext : IdentityDbContext
     {
 
