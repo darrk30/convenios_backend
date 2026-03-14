@@ -7,8 +7,6 @@ namespace wsConvenios.Context
     //public partial class ApplicationDbContext : DbContext cambios  de prueba
     public partial class ApplicationDbContext : IdentityDbContext
     {
-
-
         //preuba de cambios
         public ApplicationDbContext(DbContextOptions options) : base(options)
         {
